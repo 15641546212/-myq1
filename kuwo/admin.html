@@ -1,0 +1,352 @@
+<!--
+  作者：马宇乾
+  建立时间：2026-12-07 10:00
+  使用模型：Trae
+  功能名称及简介：酷我音乐三级项目 · 后台管理 —— 鉴权拦截、仪表盘 ECharts 图表、歌曲/分类/用户 3 实体的增删改查 + 搜索 + 分页
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>酷我音乐 · 后台管理</title>
+<link rel="stylesheet" href="css/myq_style.css">
+</head>
+<body>
+<div id="myq_header_wrap"></div>
+<div class="myq_container">
+  <h2 class="myq_page_title">⚙ 后台管理 <span style="font-size:13px;color:var(--myq-text-2);font-weight:400" id="myqAdminTip"></span></h2>
+
+  <div id="myqNeedLogin" style="display:none" class="myq_form_box">
+    <h2>请先登录</h2>
+    <p class="myq_sub">后台管理需要登录（管理员账号 admin / admin123）</p>
+    <a href="login.html" class="myq_btn myq_block" style="text-decoration:none">去登录</a>
+  </div>
+
+  <div id="myqAdminMain" style="display:none">
+    <!-- tab 切换 -->
+    <div class="myq_admin_tabs" id="myqAdminTabs">
+      <button class="myq_active" data-tab="dashboard">📊 仪表盘</button>
+      <button data-tab="songs">🎵 歌曲管理</button>
+      <button data-tab="categories">🏷 分类管理</button>
+      <button data-tab="users">👤 用户管理</button>
+    </div>
+
+    <!-- 仪表盘 -->
+    <div id="myqTab_dashboard">
+      <div class="myq_stat_cards" id="myqStatCards"></div>
+      <div class="myq_chart_box" id="myqChartBar"></div>
+      <div class="myq_chart_box" id="myqChartLine"></div>
+    </div>
+
+    <!-- 歌曲管理 -->
+    <div id="myqTab_songs" style="display:none">
+      <div class="myq_search_bar" style="max-width:420px">
+        <input type="text" id="myqSongKw" placeholder="搜索歌名/歌手">
+        <button class="myq_btn" id="myqSongSearchBtn">搜索</button>
+        <button class="myq_btn" id="myqSongAddBtn">+ 新增</button>
+      </div>
+      <table class="myq_table" id="myqSongTable"></table>
+      <div class="myq_pager" id="myqSongPager"></div>
+    </div>
+
+    <!-- 分类管理 -->
+    <div id="myqTab_categories" style="display:none">
+      <div class="myq_search_bar" style="max-width:420px">
+        <button class="myq_btn" id="myqCatAddBtn">+ 新增分类</button>
+      </div>
+      <table class="myq_table" id="myqCatTable"></table>
+    </div>
+
+    <!-- 用户管理 -->
+    <div id="myqTab_users" style="display:none">
+      <div class="myq_search_bar" style="max-width:420px">
+        <input type="text" id="myqUserKw" placeholder="搜索用户名/昵称">
+        <button class="myq_btn" id="myqUserSearchBtn">搜索</button>
+        <button class="myq_btn" id="myqUserAddBtn">+ 新增</button>
+      </div>
+      <table class="myq_table" id="myqUserTable"></table>
+      <div class="myq_pager" id="myqUserPager"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 通用编辑弹窗 -->
+<div class="myq_modal_mask" id="myqModal">
+  <div class="myq_modal">
+    <h3 id="myqModalTitle">编辑</h3>
+    <div id="myqModalBody"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px">
+      <button class="myq_btn myq_ghost" id="myqModalCancel">取消</button>
+      <button class="myq_btn" id="myqModalSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<div id="myq_footer_wrap"></div>
+
+<script src="lib/echarts5.min.js"></script>
+<script src="js/myq_common.js"></script>
+<script>
+/* 作者：马宇乾 | 建立时间：2026-12-07 | 使用模型：Trae
+   功能：后台管理逻辑 —— 登录鉴权、仪表盘 ECharts 图表、3 实体 CRUD 与搜索分页 */
+
+myq_init_common('');
+var myq_token = localStorage.getItem('myq_token');
+if (!myq_token) {
+  document.getElementById('myqNeedLogin').style.display = 'block';
+  document.getElementById('myqAdminTip').textContent = '（未登录）';
+} else {
+  document.getElementById('myqAdminMain').style.display = 'block';
+  myq_init_admin();
+}
+
+var myq_state = { songPage: 1, songKw: '', userPage: 1, userKw: '', editing: null, modalEntity: '' };
+
+/* ---- 鉴权校验：拉一次 profile 确认 token 有效 ---- */
+function myq_init_admin() {
+  myq_fetch('/api/user/profile').then(function (res) {
+    if (res.code !== 0) {
+      document.getElementById('myqAdminMain').style.display = 'none';
+      document.getElementById('myqNeedLogin').style.display = 'block';
+      return;
+    }
+    document.getElementById('myqAdminTip').textContent = '（当前：' + (res.data.nickname) + '）';
+    myq_load_dashboard();
+    myq_load_songs();
+    myq_load_categories();
+    myq_load_users();
+  });
+}
+
+/* ---- tab 切换 ---- */
+document.querySelectorAll('#myqAdminTabs button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('#myqAdminTabs button').forEach(function (x) { x.classList.remove('myq_active'); });
+    b.classList.add('myq_active');
+    ['dashboard', 'songs', 'categories', 'users'].forEach(function (t) {
+      document.getElementById('myqTab_' + t).style.display = (t === b.getAttribute('data-tab')) ? 'block' : 'none';
+    });
+    if (b.getAttribute('data-tab') === 'dashboard') setTimeout(myq_resize_charts, 50);
+  });
+});
+
+/* ---- 仪表盘 ---- */
+var myq_bar_chart, myq_line_chart;
+function myq_load_dashboard() {
+  myq_fetch('/api/admin/stat/overview').then(function (res) {
+    if (res.code !== 0) return;
+    var d = res.data;
+    document.getElementById('myqStatCards').innerHTML =
+      '<div class="myq_stat_card"><div class="myq_stat_num">' + d.totalSongs + '</div><div class="myq_stat_label">歌曲总数</div></div>' +
+      '<div class="myq_stat_card"><div class="myq_stat_num">' + d.totalCategories + '</div><div class="myq_stat_label">分类数</div></div>' +
+      '<div class="myq_stat_card"><div class="myq_stat_num">' + d.totalUsers + '</div><div class="myq_stat_label">用户数</div></div>' +
+      '<div class="myq_stat_card"><div class="myq_stat_num">' + myq_fmt_num(d.totalPlays) + '</div><div class="myq_stat_label">总播放量</div></div>';
+    // 柱状图：各分类歌曲数
+    myq_bar_chart = echarts.init(document.getElementById('myqChartBar'));
+    myq_bar_chart.setOption({
+      title: { text: '各分类歌曲数量', textStyle: { color: '#f0f0f5', fontSize: 14 } },
+      tooltip: {},
+      xAxis: { type: 'category', data: d.songsByCategory.map(function (c) { return c.name; }), axisLabel: { color: '#a0a0b0' } },
+      yAxis: { type: 'value', axisLabel: { color: '#a0a0b0' }, splitLine: { lineStyle: { color: '#2a2a3a' } } },
+      series: [{ type: 'bar', data: d.songsByCategory.map(function (c, i) { return { value: c.value, itemStyle: { color: c.color } }; }), barWidth: '50%' }],
+    });
+    // 折线图：近 7 天新增
+    myq_line_chart = echarts.init(document.getElementById('myqChartLine'));
+    myq_line_chart.setOption({
+      title: { text: '近 7 天新增歌曲趋势', textStyle: { color: '#f0f0f5', fontSize: 14 } },
+      tooltip: { trigger: 'axis' },
+      xAxis: { type: 'category', data: d.last7Days.map(function (x) { return x.date; }), axisLabel: { color: '#a0a0b0' } },
+      yAxis: { type: 'value', axisLabel: { color: '#a0a0b0' }, splitLine: { lineStyle: { color: '#2a2a3a' } } },
+      series: [{ type: 'line', smooth: true, data: d.last7Days.map(function (x) { return x.count; }), itemStyle: { color: '#ff6a00' }, areaStyle: { color: 'rgba(255,106,0,0.2)' } }],
+    });
+  });
+}
+function myq_resize_charts() {
+  if (myq_bar_chart) myq_bar_chart.resize();
+  if (myq_line_chart) myq_line_chart.resize();
+}
+window.addEventListener('resize', myq_resize_charts);
+
+/* ---- 歌曲管理 ---- */
+function myq_load_songs() {
+  var url = '/api/admin/songs?page=' + myq_state.songPage + '&size=8';
+  if (myq_state.songKw) url += '&kw=' + encodeURIComponent(myq_state.songKw);
+  myq_fetch(url).then(function (res) {
+    if (res.code !== 0) return;
+    var list = res.data.list;
+    document.getElementById('myqSongTable').innerHTML =
+      '<thead><tr><th>ID</th><th>歌名</th><th>歌手</th><th>分类</th><th>时长</th><th>播放量</th><th>操作</th></tr></thead>' +
+      '<tbody>' + list.map(function (s) {
+        return '<tr><td>' + s.id + '</td><td>' + s.title + '</td><td>' + s.artist + '</td><td>' + (s.categoryName || '-') + '</td><td>' + s.duration + '</td><td>' + myq_fmt_num(s.plays) + '</td>' +
+          '<td><button class="myq_op_btn myq_edit" data-edit-song="' + s.id + '">编辑</button><button class="myq_op_btn myq_del" data-del-song="' + s.id + '">删除</button></td></tr>';
+      }).join('') + '</tbody>';
+    myq_render_admin_pager('myqSongPager', res.data.totalPages, myq_state.songPage, function (p) { myq_state.songPage = p; myq_load_songs(); });
+    myq_bind_song_ops();
+  });
+}
+function myq_bind_song_ops() {
+  document.querySelectorAll('[data-edit-song]').forEach(function (b) {
+    b.addEventListener('click', function () { myq_open_modal('song', parseInt(b.getAttribute('data-edit-song'))); });
+  });
+  document.querySelectorAll('[data-del-song]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!confirm('确定删除这首歌？')) return;
+      myq_fetch('/api/admin/songs/' + b.getAttribute('data-del-song'), { method: 'DELETE' }).then(function (r) { myq_toast(r.message); myq_load_songs(); myq_load_dashboard(); });
+    });
+  });
+}
+document.getElementById('myqSongSearchBtn').addEventListener('click', function () { myq_state.songKw = document.getElementById('myqSongKw').value.trim(); myq_state.songPage = 1; myq_load_songs(); });
+document.getElementById('myqSongAddBtn').addEventListener('click', function () { myq_open_modal('song', null); });
+
+/* ---- 分类管理 ---- */
+function myq_load_categories() {
+  myq_fetch('/api/admin/categories').then(function (res) {
+    if (res.code !== 0) return;
+    document.getElementById('myqCatTable').innerHTML =
+      '<thead><tr><th>ID</th><th>名称</th><th>颜色</th><th>图标</th><th>操作</th></tr></thead>' +
+      '<tbody>' + res.data.map(function (c) {
+        return '<tr><td>' + c.id + '</td><td>' + c.name + '</td><td><span style="display:inline-block;width:20px;height:20px;background:' + c.color + ';border-radius:4px;vertical-align:middle"></span> ' + c.color + '</td><td>' + myq_cat_icon(c.name) + '</td>' +
+          '<td><button class="myq_op_btn myq_edit" data-edit-cat="' + c.id + '">编辑</button><button class="myq_op_btn myq_del" data-del-cat="' + c.id + '">删除</button></td></tr>';
+      }).join('') + '</tbody>';
+    document.querySelectorAll('[data-edit-cat]').forEach(function (b) {
+      b.addEventListener('click', function () { myq_open_modal('category', parseInt(b.getAttribute('data-edit-cat'))); });
+    });
+    document.querySelectorAll('[data-del-cat]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!confirm('确定删除该分类？')) return;
+        myq_fetch('/api/admin/categories/' + b.getAttribute('data-del-cat'), { method: 'DELETE' }).then(function (r) { myq_toast(r.message); myq_load_categories(); myq_load_dashboard(); });
+      });
+    });
+  });
+}
+document.getElementById('myqCatAddBtn').addEventListener('click', function () { myq_open_modal('category', null); });
+
+/* ---- 用户管理 ---- */
+function myq_load_users() {
+  var url = '/api/admin/users?page=' + myq_state.userPage + '&size=8';
+  if (myq_state.userKw) url += '&kw=' + encodeURIComponent(myq_state.userKw);
+  myq_fetch(url).then(function (res) {
+    if (res.code !== 0) return;
+    document.getElementById('myqUserTable').innerHTML =
+      '<thead><tr><th>ID</th><th>用户名</th><th>昵称</th><th>邮箱</th><th>角色</th><th>注册时间</th><th>操作</th></tr></thead>' +
+      '<tbody>' + res.data.list.map(function (u) {
+        return '<tr><td>' + u.id + '</td><td>' + u.username + '</td><td>' + u.nickname + '</td><td>' + (u.email || '-') + '</td><td>' + u.role + '</td><td>' + u.createdAt + '</td>' +
+          '<td><button class="myq_op_btn myq_edit" data-edit-user="' + u.id + '">编辑</button><button class="myq_op_btn myq_del" data-del-user="' + u.id + '">删除</button></td></tr>';
+      }).join('') + '</tbody>';
+    myq_render_admin_pager('myqUserPager', res.data.totalPages, myq_state.userPage, function (p) { myq_state.userPage = p; myq_load_users(); });
+    document.querySelectorAll('[data-edit-user]').forEach(function (b) {
+      b.addEventListener('click', function () { myq_open_modal('user', parseInt(b.getAttribute('data-edit-user'))); });
+    });
+    document.querySelectorAll('[data-del-user]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!confirm('确定删除该用户？')) return;
+        myq_fetch('/api/admin/users/' + b.getAttribute('data-del-user'), { method: 'DELETE' }).then(function (r) { myq_toast(r.message); myq_load_users(); myq_load_dashboard(); });
+      });
+    });
+  });
+}
+document.getElementById('myqUserSearchBtn').addEventListener('click', function () { myq_state.userKw = document.getElementById('myqUserKw').value.trim(); myq_state.userPage = 1; myq_load_users(); });
+document.getElementById('myqUserAddBtn').addEventListener('click', function () { myq_open_modal('user', null); });
+
+function myq_render_admin_pager(elId, totalPages, cur, cb) {
+  var el = document.getElementById(elId);
+  if (totalPages <= 1) { el.innerHTML = ''; return; }
+  var h = '<button ' + (cur <= 1 ? 'disabled' : '') + ' data-p="' + (cur - 1) + '">上一页</button>';
+  for (var i = 1; i <= totalPages; i++) h += '<button class="' + (i === cur ? 'myq_active' : '') + '" data-p="' + i + '">' + i + '</button>';
+  h += '<button ' + (cur >= totalPages ? 'disabled' : '') + ' data-p="' + (cur + 1) + '">下一页</button>';
+  el.innerHTML = h;
+  el.querySelectorAll('button[data-p]').forEach(function (b) {
+    if (b.disabled) return;
+    b.addEventListener('click', function () { cb(parseInt(b.getAttribute('data-p'))); });
+  });
+}
+
+/* ---- 通用弹窗表单 ---- */
+var myq_modal_data = null;
+function myq_field(myq_label, myq_name, myq_val, myq_type) {
+  myq_type = myq_type || 'text'; myq_val = myq_val == null ? '' : myq_val;
+  return '<div class="myq_form_item"><label>' + myq_label + '</label><input type="' + myq_type + '" data-name="' + myq_name + '" value="' + myq_val + '"></div>';
+}
+function myq_open_modal(entity, id) {
+  myq_state.modalEntity = entity; myq_modal_data = { id: id };
+  var title = '', body = '';
+  var catOpts = '';
+  if (entity === 'song' || entity === 'category') {
+    // 取分类列表做下拉
+    myq_fetch('/api/categories').then(function (res) {
+      if (res.code === 0) catOpts = res.data.map(function (c) { return '<option value="' + c.id + '">' + c.name + '</option>'; }).join('');
+    });
+  }
+  if (entity === 'song') {
+    title = id ? '编辑歌曲' : '新增歌曲';
+    body = myq_field('歌名', 'title', '') + myq_field('歌手', 'artist', '') + myq_field('专辑', 'album', '') +
+      myq_field('时长', 'duration', '03:00') + myq_field('发行日期', 'releaseDate', '2026-01-01') +
+      '<div class="myq_form_item"><label>分类</label><select data-name="categoryId">' + catOpts + '</select></div>' +
+      '<div class="myq_form_item"><label>歌词</label><textarea data-name="lyrics" rows="3" style="width:100%;padding:10px;border-radius:8px;background:var(--myq-bg-2);color:var(--myq-text);border:1px solid var(--myq-border)"></textarea></div>';
+  } else if (entity === 'category') {
+    title = id ? '编辑分类' : '新增分类';
+    body = myq_field('分类名', 'name', '') + myq_field('颜色', 'color', '#ff6a00', 'color');
+  } else if (entity === 'user') {
+    title = id ? '编辑用户' : '新增用户';
+    body = myq_field('用户名', 'username', '') + myq_field('昵称', 'nickname', '') + myq_field('邮箱', 'email', '') +
+      (id ? '' : myq_field('密码', 'password', '', 'password'));
+  }
+  // 编辑时回填
+  if (id) {
+    var url = entity === 'song' ? '/api/admin/songs?page=1&size=200' : (entity === 'category' ? '/api/admin/categories' : '/api/admin/users?page=1&size=200');
+    myq_fetch(url).then(function (res) {
+      if (res.code !== 0) return;
+      var list = res.data.list || res.data;
+      var item = list.find(function (x) { return x.id === id; });
+      if (!item) return;
+      document.querySelectorAll('#myqModalBody [data-name]').forEach(function (inp) {
+        var n = inp.getAttribute('data-name');
+        if (item[n] != null) inp.value = item[n];
+      });
+    });
+  }
+  document.getElementById('myqModalTitle').textContent = title;
+  document.getElementById('myqModalBody').innerHTML = body;
+  // 分类下拉可能异步，song 场景延迟填充
+  if (entity === 'song') {
+    setTimeout(function () {
+      var sel = document.querySelector('#myqModalBody select[data-name="categoryId"]');
+      if (sel) sel.innerHTML = catOpts;
+      if (id) {
+        myq_fetch('/api/admin/songs?page=1&size=200').then(function (res) {
+          var item = (res.data.list || []).find(function (x) { return x.id === id; });
+          if (item) document.querySelectorAll('#myqModalBody [data-name]').forEach(function (inp) {
+            var n = inp.getAttribute('data-name'); if (item[n] != null) inp.value = item[n];
+          });
+        });
+      }
+    }, 300);
+  }
+  document.getElementById('myqModal').classList.add('myq_show');
+}
+document.getElementById('myqModalCancel').addEventListener('click', function () { document.getElementById('myqModal').classList.remove('myq_show'); });
+document.getElementById('myqModal').addEventListener('click', function (e) { if (e.target.id === 'myqModal') this.classList.remove('myq_show'); });
+document.getElementById('myqModalSave').addEventListener('click', function () {
+  var entity = myq_state.modalEntity;
+  var data = {};
+  document.querySelectorAll('#myqModalBody [data-name]').forEach(function (inp) { data[inp.getAttribute('data-name')] = inp.value; });
+  var id = myq_modal_data.id;
+  var map = { song: 'songs', category: 'categories', user: 'users' };
+  var ep = '/api/admin/' + map[entity];
+  var method = id ? 'PUT' : 'POST';
+  var url = id ? ep + '/' + id : ep;
+  myq_fetch(url, { method: method, body: JSON.stringify(data) }).then(function (res) {
+    if (res.code === 0) {
+      myq_toast(res.message);
+      document.getElementById('myqModal').classList.remove('myq_show');
+      if (entity === 'song') myq_load_songs();
+      else if (entity === 'category') myq_load_categories();
+      else myq_load_users();
+      myq_load_dashboard();
+    } else myq_toast(res.message);
+  });
+});
+</script>
+</body>
+</html>
