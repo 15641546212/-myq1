@@ -23,11 +23,11 @@
 cd kuwo/backend
 npm install
 
-# 2. 启动服务器（端口 3005）
+# 2. 启动服务器（端口 8607）
 node server.js
 
 # 3. 浏览器访问
-http://localhost:3005/index.html
+http://localhost:8607
 ```
 
 ## 🧪 实验环境
@@ -38,8 +38,8 @@ http://localhost:3005/index.html
 | 运行时 | Node.js 16+（建议 18+）、npm |
 | 后端框架 | Express 4.x，本地 JSON 文件存储（无需安装数据库） |
 | 前端 | HTML5 + CSS3 + 原生 JavaScript（ES6+），浏览器直接运行 |
-| 启动方式 | 使用相对路径：进入项目根目录后执行 `cd kuwo/backend` → `npm install` → `node server.js`，端口 3005 |
-| 访问地址 | `http://localhost:3005/index.html`（后端同时托管前端静态文件） |
+| 启动方式 | 使用相对路径：进入项目根目录后执行 `cd kuwo/backend` → `npm install` → `node server.js`，端口 8607 |
+| 访问地址 | `http://localhost:8607`（后端同时托管前端静态文件，根路径直接打开首页，无需拼 /index.html） |
 
 > 说明：本项目所有路径均使用相对路径，不依赖特定盘符（如 C:），将项目复制到任意目录后均可按上述方式直接运行。
 

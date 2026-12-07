@@ -569,3 +569,15 @@ https://spontaneous-valkyrie-4e4229.netlify.app/swiper-lesson 参考该网页的
 提示词：
 实验环境中的后端环境不要使用路径c，同时更新我的学号是24001010607 名字马宇乾
 
+---
+时间：2026-12-07 14:32:42
+模型：Trae
+提示词：
+我要去哪打开这个
+
+---
+时间：2026-12-07 14:36:06
+模型：Trae
+提示词：
+http://localhost:3005/index.html 把这个网址改成http://localhost:8607
+

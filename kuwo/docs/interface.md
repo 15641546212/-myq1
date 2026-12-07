@@ -1,6 +1,6 @@
 # 接口文档 · 酷我音乐
 
-> 基址：`http://localhost:3005`
+> 基址：`http://localhost:8607`
 > 统一响应格式：`{ "code": 0, "message": "ok", "data": ... }`
 > - `code = 0` 成功；`code = 1` 业务失败；`code = 401` 未登录
 > - 鉴权接口需在请求头携带：`Authorization: Bearer <token>`

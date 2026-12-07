@@ -9,9 +9,9 @@
 ```bash
 cd kuwo/backend
 npm install        # 首次安装依赖（express、cors）
-node server.js     # 启动后端，端口 3005
+node server.js     # 启动后端，端口 8607
 ```
-浏览器打开 http://localhost:3005/index.html
+浏览器打开 http://localhost:8607
 
 - 管理员账号：`admin` / `admin123`
 - 测试账号：`myqtest` / `test123`

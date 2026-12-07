@@ -3,7 +3,7 @@
  * 建立时间：2026-12-07 10:00
  * 使用模型：Trae
  * 功能名称及简介：酷我音乐三级项目后端服务器 —— Express + 本地 JSON 数据存储，提供 RESTful 接口（列表/详情/搜索/登录注册/CRUD/统计/LLM），含 token 鉴权与密码加密
- * 启动：cd kuwo/backend && npm install && node server.js  （端口 3005）
+ * 启动：cd kuwo/backend && npm install && node server.js  （端口 8607）
  */
 const express = require('express');
 const cors = require('cors');
@@ -12,7 +12,7 @@ const fs = require('fs');
 const crypto = require('crypto');
 
 const myq_app = express();
-const myq_PORT = 3005;
+const myq_PORT = 8607;
 // 数据库文件：本地 JSON（路径 A 轻量实现，接口真实可用）
 const myq_DB_PATH = path.join(__dirname, 'data', 'db.json');
 // token 密钥（生产环境应放环境变量）
@@ -24,6 +24,10 @@ myq_app.use(cors());
 myq_app.use(express.json({ limit: '2mb' }));
 // 静态资源：前端页面与素材（通过后端可直接访问整个 kuwo 站点）
 myq_app.use(express.static(path.join(__dirname, '..')));
+// 根路径直接返回首页：访问 http://localhost:8607 即可打开首页（无需再拼 /index.html）
+myq_app.get('/', function (myq_req, myq_res) {
+  myq_res.sendFile(path.join(__dirname, '..', 'index.html'));
+});
 
 /* ---------- 工具函数 ---------- */
 
@@ -439,6 +443,6 @@ myq_app.post('/api/llm/recommend', myq_auth, async (req, res) => {
 /* ---------- 启动 ---------- */
 myq_app.listen(myq_PORT, () => {
   console.log(`[myq] 酷我音乐后端已启动: http://localhost:${myq_PORT}`);
-  console.log(`[myq] 前端首页: http://localhost:${myq_PORT}/index.html`);
+  console.log(`[myq] 前端首页: http://localhost:${myq_PORT}`);
   console.log(`[myq] 管理员账号: admin / admin123`);
 });
