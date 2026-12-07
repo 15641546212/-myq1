@@ -56,13 +56,13 @@ function myq_draw_captcha() {
   var ctx = cv.getContext('2d');
   var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   myq_captcha_code = '';
-  ctx.fillStyle = '#1e1e2a';
+  ctx.fillStyle = '#eef0f3';
   ctx.fillRect(0, 0, cv.width, cv.height);
   for (var i = 0; i < 4; i++) {
     var ch = chars[Math.floor(Math.random() * chars.length)];
     myq_captcha_code += ch;
     ctx.font = 'bold ' + (22 + Math.random() * 8) + 'px sans-serif';
-    ctx.fillStyle = 'hsl(' + Math.random() * 360 + ',80%,65%)';
+    ctx.fillStyle = 'hsl(' + Math.random() * 360 + ',70%,40%)';
     ctx.save();
     ctx.translate(18 + i * 24, 30);
     ctx.rotate((Math.random() - 0.5) * 0.5);

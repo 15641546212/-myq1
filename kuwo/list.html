@@ -11,10 +11,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>酷我音乐 · 分类列表</title>
 <link rel="stylesheet" href="css/myq_style.css">
+<link rel="stylesheet" href="lib/swiper-bundle.min.css">
 </head>
 <body>
 <div id="myq_header_wrap"></div>
 <div class="myq_container">
+  <!-- 轮播 banner（JS 效果：Swiper 轮播） -->
+  <div class="myq_banner swiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide"><img src="images/cover_3.jpg" alt=""><div class="myq_banner_text"><h3>新歌首发</h3><p>每周更新，抢先听</p></div></div>
+      <div class="swiper-slide"><img src="images/cover_4.jpg" alt=""><div class="myq_banner_text"><h3>热门榜单</h3><p>大家都在听的歌</p></div></div>
+      <div class="swiper-slide"><img src="images/cover_5.jpg" alt=""><div class="myq_banner_text"><h3>AI 智能推荐</h3><p>懂你的音乐品味</p></div></div>
+    </div>
+    <div class="swiper-pagination"></div>
+  </div>
   <h2 class="myq_page_title">🎵 音乐分类</h2>
   <!-- 分类 tab（JS 效果：tab 选项卡） -->
   <div class="myq_admin_tabs" id="myqCatTabs"></div>
@@ -116,6 +126,16 @@ function myq_render_pager(myq_total, myq_total_pages) {
 
 myq_render_tabs();
 myq_load_list();
+</script>
+<script src="lib/swiper-bundle.min.js"></script>
+<script>
+/* 作者：马宇乾 24001010607 | 建立时间：2026-12-07 | 使用模型：Trae
+   功能：初始化列表页顶部 Swiper 轮播（循环 + 自动播放 + 分页器） */
+new Swiper('.myq_banner', {
+  loop: true,
+  autoplay: { delay: 3200, disableOnInteraction: false },
+  pagination: { el: '.swiper-pagination', clickable: true },
+});
 </script>
 </body>
 </html>

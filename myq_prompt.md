@@ -581,3 +581,9 @@ https://spontaneous-valkyrie-4e4229.netlify.app/swiper-lesson 参考该网页的
 提示词：
 http://localhost:3005/index.html 把这个网址改成http://localhost:8607
 
+---
+时间：2026-12-07 14:42:06
+模型：Trae
+提示词：
+页面应该还原这个（上传参考图 image.png）
+

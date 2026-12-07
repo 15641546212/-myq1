@@ -145,19 +145,19 @@ function myq_load_dashboard() {
     // 柱状图：各分类歌曲数
     myq_bar_chart = echarts.init(document.getElementById('myqChartBar'));
     myq_bar_chart.setOption({
-      title: { text: '各分类歌曲数量', textStyle: { color: '#f0f0f5', fontSize: 14 } },
+      title: { text: '各分类歌曲数量', textStyle: { color: '#1a1a1a', fontSize: 14 } },
       tooltip: {},
-      xAxis: { type: 'category', data: d.songsByCategory.map(function (c) { return c.name; }), axisLabel: { color: '#a0a0b0' } },
-      yAxis: { type: 'value', axisLabel: { color: '#a0a0b0' }, splitLine: { lineStyle: { color: '#2a2a3a' } } },
+      xAxis: { type: 'category', data: d.songsByCategory.map(function (c) { return c.name; }), axisLabel: { color: '#8a8a8a' } },
+      yAxis: { type: 'value', axisLabel: { color: '#8a8a8a' }, splitLine: { lineStyle: { color: '#ececef' } } },
       series: [{ type: 'bar', data: d.songsByCategory.map(function (c, i) { return { value: c.value, itemStyle: { color: c.color } }; }), barWidth: '50%' }],
     });
     // 折线图：近 7 天新增
     myq_line_chart = echarts.init(document.getElementById('myqChartLine'));
     myq_line_chart.setOption({
-      title: { text: '近 7 天新增歌曲趋势', textStyle: { color: '#f0f0f5', fontSize: 14 } },
+      title: { text: '近 7 天新增歌曲趋势', textStyle: { color: '#1a1a1a', fontSize: 14 } },
       tooltip: { trigger: 'axis' },
-      xAxis: { type: 'category', data: d.last7Days.map(function (x) { return x.date; }), axisLabel: { color: '#a0a0b0' } },
-      yAxis: { type: 'value', axisLabel: { color: '#a0a0b0' }, splitLine: { lineStyle: { color: '#2a2a3a' } } },
+      xAxis: { type: 'category', data: d.last7Days.map(function (x) { return x.date; }), axisLabel: { color: '#8a8a8a' } },
+      yAxis: { type: 'value', axisLabel: { color: '#8a8a8a' }, splitLine: { lineStyle: { color: '#ececef' } } },
       series: [{ type: 'line', smooth: true, data: d.last7Days.map(function (x) { return x.count; }), itemStyle: { color: '#ff6a00' }, areaStyle: { color: 'rgba(255,106,0,0.2)' } }],
     });
   });
@@ -283,7 +283,7 @@ function myq_open_modal(entity, id) {
     body = myq_field('歌名', 'title', '') + myq_field('歌手', 'artist', '') + myq_field('专辑', 'album', '') +
       myq_field('时长', 'duration', '03:00') + myq_field('发行日期', 'releaseDate', '2026-01-01') +
       '<div class="myq_form_item"><label>分类</label><select data-name="categoryId">' + catOpts + '</select></div>' +
-      '<div class="myq_form_item"><label>歌词</label><textarea data-name="lyrics" rows="3" style="width:100%;padding:10px;border-radius:8px;background:var(--myq-bg-2);color:var(--myq-text);border:1px solid var(--myq-border)"></textarea></div>';
+      '<div class="myq_form_item"><label>歌词</label><textarea data-name="lyrics" rows="3" style="width:100%;padding:10px;border-radius:8px;background:var(--myq-card-2);color:var(--myq-text);border:1px solid var(--myq-border)"></textarea></div>';
   } else if (entity === 'category') {
     title = id ? '编辑分类' : '新增分类';
     body = myq_field('分类名', 'name', '') + myq_field('颜色', 'color', '#ff6a00', 'color');

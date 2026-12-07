@@ -59,43 +59,66 @@ function myq_fmt_num(myq_n) {
   return myq_n.toString();
 }
 
-/* ---------- 顶部导航注入 ---------- */
+/* ---------- App 顶部栏注入（tab 行 + 搜索行 + 用户区，还原酷我 App） ---------- */
 function myq_render_header(myq_active) {
   var myq_wrap = document.getElementById('myq_header_wrap');
   if (!myq_wrap) return;
   var myq_user = JSON.parse(localStorage.getItem('myq_user') || 'null');
-  var myq_links = [
-    { k: 'index', t: '首页', h: 'index.html' },
-    { k: 'list', t: '分类', h: 'list.html' },
-    { k: 'search', t: '搜索', h: 'search.html' },
-    { k: 'profile', t: '我的', h: 'profile.html' },
-    { k: 'about', t: '关于', h: 'about.html' },
-  ];
-  var myq_nav = myq_links.map(function (l) {
-    return '<a href="' + l.h + '" class="' + (l.k === myq_active ? 'myq_active' : '') + '">' + l.t + '</a>';
+  // 顶部分类 tab（参考图：热门/发现/推荐/听书/儿童/演出票/歌）
+  var myq_tabs = ['热门', '发现', '推荐', '听书', '儿童', '演出票', '歌'];
+  var myq_tab_html = myq_tabs.map(function (t) {
+    var cur = (myq_active === 'index' && t === '推荐');
+    return '<a href="index.html" class="' + (cur ? 'myq_active' : '') + '">' + t + '</a>';
   }).join('');
+  // 用户区：登录后显示昵称+徽章，未登录显示登录入口
+  var myq_uname = myq_user ? (myq_user.nickname || 'myq') : '';
   var myq_user_html = myq_user
-    ? '<span style="color:var(--myq-text-2)">👤 ' + myq_user.nickname + '</span><a href="profile.html" class="myq_btn myq_ghost">个人中心</a>'
-    : '<a href="login.html" class="myq_btn myq_ghost">登录</a><a href="register.html" class="myq_btn">注册</a>';
+    ? '<span class="myq_app_uname">' + myq_uname + '</span><span class="myq_app_badge">新客41</span>'
+    : '<a href="login.html" class="myq_app_uname" style="color:var(--myq-primary)">登录</a>';
   myq_wrap.innerHTML =
     '<header class="myq_header" id="myqHeader">' +
-      '<nav class="myq_nav">' +
-        '<a href="index.html" class="myq_logo">酷我音乐<small>KuWo</small></a>' +
-        '<div class="myq_nav_links">' + myq_nav + '</div>' +
-        '<div class="myq_nav_user">' + myq_user_html + '</div>' +
-      '</nav>' +
+      '<div class="myq_app_tabs">' + myq_tab_html + '</div>' +
+      '<div class="myq_app_bar">' +
+        '<div class="myq_app_search" id="myqAppSearch">' +
+          '<span>🔍</span><span class="myq_s_kw">周深 生如歌</span><span class="myq_s_hot">连续飙升</span>' +
+        '</div>' +
+        '<span class="myq_app_mic" title="语音搜索">🎤</span>' +
+        '<span class="myq_app_free" title="免广告">免</span>' +
+        '<div class="myq_app_user">' +
+          '<a href="profile.html"><div class="myq_app_avatar">' + (myq_user ? myq_uname.charAt(0) : '我') + '</div></a>' +
+          myq_user_html +
+        '</div>' +
+        '<span class="myq_app_promo">年末回馈买1年送6个月</span>' +
+      '</div>' +
     '</header>';
+  // 搜索框点击跳转搜索页
+  var myq_s = document.getElementById('myqAppSearch');
+  if (myq_s) myq_s.addEventListener('click', function () { location.href = 'search.html'; });
 }
 
-/* ---------- 页脚注入 ---------- */
+/* ---------- 底部 Tab 栏 + 版权小字注入（还原酷我 App 底栏） ---------- */
 function myq_render_footer() {
   var myq_wrap = document.getElementById('myq_footer_wrap');
   if (!myq_wrap) return;
+  var myq_path = location.pathname;
+  function myq_is(p) { return myq_path.indexOf(p) !== -1; }
+  var myq_tabs = [
+    { k: 'index.html', t: '首页', icon: '🏠' },
+    { k: 'list.html', t: '分类', icon: '🎧' },
+    { k: 'search.html', t: '搜索', icon: '🔍' },
+    { k: 'about.html', t: '关于', icon: 'ℹ️' },
+    { k: 'profile.html', t: '我的', icon: '👤' },
+  ];
+  var myq_tb = myq_tabs.map(function (t) {
+    return '<a href="' + t.k + '" class="' + (myq_is(t.k) ? 'myq_active' : '') + '">' +
+      '<span class="myq_tb_icon">' + t.icon + '</span><span class="myq_tb_k">' + t.t + '</span></a>';
+  }).join('');
   myq_wrap.innerHTML =
-    '<footer style="text-align:center;padding:24px 16px;color:var(--myq-text-2);font-size:12px;border-top:1px solid var(--myq-border);margin-top:30px">' +
-      '<p>酷我音乐 · 三级项目 | 马宇乾 24001010607 | 本地数据驱动，无外部 CDN</p>' +
-      '<p style="margin-top:6px"><a href="index.html" style="color:var(--myq-primary)">返回首页</a> · <a href="admin.html" style="color:var(--myq-primary)">后台管理</a></p>' +
-    '</footer>';
+    '<div class="myq_foot_info">' +
+      '酷我音乐 · 三级项目 | 马宇乾 24001010607 | 本地数据驱动，无外部 CDN<br>' +
+      '<a href="index.html">返回首页</a> · <a href="admin.html">后台管理</a>' +
+    '</div>' +
+    '<nav class="myq_tabbar">' + myq_tb + '</nav>';
 }
 
 /* ---------- 滚动监听：导航吸顶阴影 + 返回顶部按钮 ---------- */
@@ -161,6 +184,8 @@ function myq_show_player(myq_s) {
 
 /* ---------- 初始化公共组件 ---------- */
 function myq_init_common(myq_active) {
+  // 后台管理页加宽容器（表格/图表需要更多空间）
+  if (location.pathname.indexOf('admin.html') !== -1) { document.body.classList.add('myq_wide'); }
   myq_render_header(myq_active);
   myq_render_footer();
   myq_init_scroll();
