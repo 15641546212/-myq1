@@ -1,0 +1,143 @@
+<!--
+  作者：马宇乾
+  建立时间：2026-12-07 10:00
+  使用模型：Trae
+  功能名称及简介：酷我音乐三级项目 · 个人中心 —— 登录态保持、用户信息、本地收藏列表、AI 音乐推荐（LLM 调用）、退出登录
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>酷我音乐 · 个人中心</title>
+<link rel="stylesheet" href="css/myq_style.css">
+</head>
+<body>
+<div id="myq_header_wrap"></div>
+<div class="myq_container">
+  <!-- 未登录提示 -->
+  <div id="myqNoLogin" style="display:none" class="myq_form_box text-align:center">
+    <h2>请先登录</h2>
+    <p class="myq_sub">登录后可查看个人中心与 AI 推荐</p>
+    <a href="login.html" class="myq_btn myq_block" style="text-decoration:none">去登录</a>
+  </div>
+
+  <div id="myqProfileMain" style="display:none">
+    <!-- 用户信息 -->
+    <div class="myq_profile_head">
+      <div class="myq_avatar" id="myqAvatar">U</div>
+      <div>
+        <h2 id="myqNickname">—</h2>
+        <p style="color:var(--myq-text-2);font-size:13px" id="myqUserMeta">—</p>
+      </div>
+      <div style="margin-left:auto"><button class="myq_btn myq_ghost" id="myqLogoutBtn">退出登录</button></div>
+    </div>
+
+    <!-- AI 音乐推荐（LLM 调用） -->
+    <div class="myq_ai_box">
+      <h3 style="margin-bottom:8px">🤖 AI 音乐推荐 <span style="font-size:12px;color:var(--myq-text-2)">（大模型能力调用）</span></h3>
+      <p style="font-size:13px;color:var(--myq-text-2);margin-bottom:12px">选择你现在的心情，AI 为你推荐合适的歌曲</p>
+      <div class="myq_admin_tabs" id="myqMoodTabs" style="margin-bottom:10px">
+        <button class="myq_active" data-mood="开心">😄 开心</button>
+        <button data-mood="难过">😢 难过</button>
+        <button data-mood="安静">😌 安静</button>
+        <button data-mood="燃">🔥 燃</button>
+      </div>
+      <button class="myq_btn" id="myqAIBtn">✨ 生成推荐</button>
+      <div class="myq_ai_result" id="myqAIResult"></div>
+    </div>
+
+    <!-- 我的收藏（本地存储） -->
+    <h3 class="myq_section_title">我的收藏 <span id="myqFavCount" style="font-size:13px;color:var(--myq-text-2);font-weight:400"></span></h3>
+    <div class="myq_song_grid" id="myqFavList"></div>
+  </div>
+</div>
+<div id="myq_footer_wrap"></div>
+
+<script src="js/myq_common.js"></script>
+<script>
+/* 作者：马宇乾 | 建立时间：2026-12-07 | 使用模型：Trae
+   功能：个人中心逻辑 —— 登录态校验、渲染用户信息、本地收藏列表、调用 /api/llm/recommend 生成 AI 推荐 */
+
+myq_init_common('profile');
+var myq_token = localStorage.getItem('myq_token');
+if (!myq_token) {
+  document.getElementById('myqNoLogin').style.display = 'block';
+} else {
+  document.getElementById('myqProfileMain').style.display = 'block';
+  // 拉取用户信息
+  myq_fetch('/api/user/profile').then(function (res) {
+    if (res.code === 0 && res.data) {
+      var u = res.data;
+      document.getElementById('myqNickname').textContent = u.nickname;
+      document.getElementById('myqUserMeta').textContent = '@' + u.username + (u.email ? ' · ' + u.email : '') + (u.role === 'admin' ? ' · 管理员' : '');
+      document.getElementById('myqAvatar').textContent = (u.nickname || 'U').charAt(0).toUpperCase();
+      localStorage.setItem('myq_user', JSON.stringify(u));
+      // 管理员显示后台入口
+      if (u.role === 'admin') {
+        var myq_a = document.createElement('a');
+        myq_a.href = 'admin.html'; myq_a.className = 'myq_btn';
+        myq_a.style.cssText = 'margin-left:10px;text-decoration:none';
+        myq_a.textContent = '⚙ 后台管理';
+        document.querySelector('.myq_profile_head').appendChild(myq_a);
+      }
+    }
+  });
+  myq_render_favs();
+}
+
+/* ---- 渲染本地收藏 ---- */
+function myq_render_favs() {
+  var list = myq_get_favs();
+  document.getElementById('myqFavCount').textContent = '（' + list.length + ' 首）';
+  document.getElementById('myqFavList').innerHTML = list.length
+    ? list.map(myq_song_card_html).join('')
+    : '<div class="myq_empty" style="grid-column:1/-1">还没有收藏，去列表页收藏喜欢的歌曲吧～</div>';
+}
+
+/* ---- 退出登录 ---- */
+document.getElementById('myqLogoutBtn').addEventListener('click', function () {
+  myq_fetch('/api/user/logout', { method: 'POST' }).then(function () {
+    localStorage.removeItem('myq_token');
+    localStorage.removeItem('myq_user');
+    myq_toast('已退出登录');
+    setTimeout(function () { location.href = 'index.html'; }, 600);
+  });
+});
+
+/* ---- AI 音乐推荐（LLM 调用，后端代理不暴露 key） ---- */
+var myq_mood = '开心';
+document.querySelectorAll('#myqMoodTabs button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('#myqMoodTabs button').forEach(function (x) { x.classList.remove('myq_active'); });
+    b.classList.add('myq_active');
+    myq_mood = b.getAttribute('data-mood');
+  });
+});
+document.getElementById('myqAIBtn').addEventListener('click', function () {
+  var btn = document.getElementById('myqAIBtn');
+  btn.disabled = true; btn.textContent = 'AI 思考中…';
+  var box = document.getElementById('myqAIResult');
+  box.innerHTML = '<div style="color:var(--myq-text-2);font-size:13px">⏳ 正在分析你的心情…</div>';
+  myq_fetch('/api/llm/recommend', { method: 'POST', body: JSON.stringify({ mood: myq_mood }) })
+    .then(function (res) {
+      btn.disabled = false; btn.textContent = '✨ 生成推荐';
+      if (res.code !== 0 || !res.data.recommendations || !res.data.recommendations.length) {
+        box.innerHTML = '<div style="color:var(--myq-text-2);font-size:13px">暂无推荐，换个心情试试～</div>'; return;
+      }
+      var recs = res.data.recommendations;
+      // 兼容字符串数组或对象数组
+      box.innerHTML = recs.map(function (r, i) {
+        var t = typeof r === 'string' ? r : (r.title + ' - ' + r.artist);
+        var cover = (typeof r === 'object' && r.cover) ? r.cover : 'cover_' + ((i % 6) + 1) + '.jpg';
+        var reason = (typeof r === 'object' && r.reason) ? r.reason : ('为「' + res.data.mood + '」心情推荐');
+        return '<div class="myq_ai_item" style="animation-delay:' + (i * 0.1) + 's">' +
+          '<img src="images/' + cover + '" alt="">' +
+          '<div style="flex:1"><div style="font-weight:600;font-size:14px">' + t + '</div>' +
+          '<div style="font-size:12px;color:var(--myq-text-2)">' + reason + '</div></div></div>';
+      }).join('');
+    });
+});
+</script>
+</body>
+</html>

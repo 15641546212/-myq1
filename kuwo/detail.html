@@ -1,0 +1,67 @@
+<!--
+  作者：马宇乾
+  建立时间：2026-12-07 10:00
+  使用模型：Trae
+  功能名称及简介：酷我音乐三级项目 · 歌曲详情页 —— 读取 URL ?id= 参数，展示封面/歌词/相关推荐，点击播放触发底部播放条
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>酷我音乐 · 歌曲详情</title>
+<link rel="stylesheet" href="css/myq_style.css">
+</head>
+<body>
+<div id="myq_header_wrap"></div>
+<div class="myq_container" id="myqDetailBox">
+  <div class="myq_empty">加载中…</div>
+</div>
+<div id="myq_footer_wrap"></div>
+
+<script src="js/myq_common.js"></script>
+<script>
+/* 作者：马宇乾 | 建立时间：2026-12-07 | 使用模型：Trae
+   功能：详情页逻辑 —— 解析 URL 参数 id，请求详情接口渲染，内容比列表更丰富（含歌词、相关推荐） */
+
+myq_init_common('list');
+var myq_id = parseInt(new URLSearchParams(location.search).get('id'));
+if (!myq_id) { document.getElementById('myqDetailBox').innerHTML = '<div class="myq_empty">参数错误</div>'; }
+else {
+  myq_fetch('/api/songs/detail?id=' + myq_id).then(function (res) {
+    var myq_box = document.getElementById('myqDetailBox');
+    if (res.code !== 0 || !res.data) { myq_box.innerHTML = '<div class="myq_empty">歌曲不存在</div>'; return; }
+    var s = res.data;
+    var myq_fav = myq_is_fav(s.id);
+    myq_box.innerHTML =
+      '<div class="myq_detail_head">' +
+        '<img class="myq_detail_cover" src="images/' + s.cover + '" alt="' + s.title + '">' +
+        '<div class="myq_detail_meta">' +
+          '<h1>' + s.title + '</h1>' +
+          '<p>歌手：' + s.artist + '</p>' +
+          '<p>专辑：' + s.album + ' · 分类：<span style="color:' + s.categoryColor + '">' + s.categoryName + '</span></p>' +
+          '<p>时长：' + s.duration + ' · 发行：' + s.releaseDate + '</p>' +
+          '<p>播放量：' + myq_fmt_num(s.plays) + ' · 收藏：' + myq_fmt_num(s.likes) + '</p>' +
+          '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">' +
+            '<button class="myq_btn" id="myqPlayBtn">▶ 播放</button>' +
+            '<button class="myq_btn myq_ghost" id="myqFavBtn">' + (myq_fav ? '❤️ 已收藏' : '🤍 收藏') + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<h3 class="myq_section_title">歌词</h3>' +
+      '<div class="myq_lyrics">' + s.lyrics + '</div>' +
+      '<h3 class="myq_section_title">相关推荐</h3>' +
+      '<div class="myq_song_grid">' + (s.related || []).map(myq_song_card_html).join('') + '</div>';
+    // 播放
+    document.getElementById('myqPlayBtn').addEventListener('click', function () { myq_show_player(s); });
+    // 收藏（本地存储）
+    document.getElementById('myqFavBtn').addEventListener('click', function () {
+      var myq_added = myq_toggle_fav({ id: s.id, title: s.title, artist: s.artist, cover: s.cover });
+      document.getElementById('myqFavBtn').innerHTML = myq_added ? '❤️ 已收藏' : '🤍 收藏';
+      myq_toast(myq_added ? '已收藏到本地' : '已取消收藏');
+    });
+  });
+}
+</script>
+</body>
+</html>

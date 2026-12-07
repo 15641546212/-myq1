@@ -1,0 +1,72 @@
+<!--
+  作者：马宇乾
+  建立时间：2026-12-07 10:00
+  使用模型：Trae
+  功能名称及简介：酷我音乐三级项目 · 关于页 —— 项目介绍、技术栈、功能清单、目录结构说明
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>酷我音乐 · 关于</title>
+<link rel="stylesheet" href="css/myq_style.css">
+</head>
+<body>
+<div id="myq_header_wrap"></div>
+<div class="myq_container">
+  <h2 class="myq_page_title">ℹ️ 关于本项目</h2>
+  <div class="myq_ai_box">
+    <h3 style="margin-bottom:10px">项目简介</h3>
+    <p style="font-size:14px;line-height:1.9;color:#d0d0dc">
+      本项目为《高级网页设计 I》三级项目实战，选题 <b>酷我音乐</b>，参考酷我音乐 App 的视觉风格进行高精度还原。
+      采用前后端分离架构：前端使用 HTML5 + CSS3 + 原生 JavaScript（ES6+），后端使用 Node.js + Express 提供 RESTful 接口，
+      数据存储于本地 JSON 文件，所有图片、图标、字体、第三方库均本地化，禁止外部 CDN。
+    </p>
+  </div>
+
+  <h3 class="myq_section_title">技术栈</h3>
+  <div class="myq_song_grid">
+    <div class="myq_song_card" style="padding:16px;cursor:default"><h4 style="color:var(--myq-primary)">前端</h4><p style="font-size:13px;color:var(--myq-text-2);margin-top:6px;line-height:1.8">HTML5 语义化<br>CSS3 变量 / Grid / Flex<br>原生 JS ES6+ / fetch<br>Swiper 轮播 · ECharts 图表</p></div>
+    <div class="myq_song_card" style="padding:16px;cursor:default"><h4 style="color:var(--myq-primary)">后端</h4><p style="font-size:13px;color:var(--myq-text-2);margin-top:6px;line-height:1.8">Node.js + Express<br>RESTful 接口 · 统一响应<br>Token 鉴权 · 密码加盐加密<br>LLM 后端代理调用</p></div>
+    <div class="myq_song_card" style="padding:16px;cursor:default"><h4 style="color:var(--myq-primary)">工程</h4><p style="font-size:13px;color:var(--myq-text-2);margin-top:6px;line-height:1.8">Git 版本管理<br>myq_ 统一命名前缀<br>文件头注释规范<br>本地存储 / Canvas 动画</p></div>
+  </div>
+
+  <h3 class="myq_section_title">功能清单（对照实验要求）</h3>
+  <div class="myq_song_list">
+    <div class="myq_song_row" style="cursor:default;grid-template-columns:1fr auto"><div class="myq_t">前台页面 ≥ 8 个：首页/列表/详情/登录/注册/个人中心/搜索/关于</div><div>✅ 8 个</div></div>
+    <div class="myq_song_row" style="cursor:default;grid-template-columns:1fr auto"><div class="myq_t">前端接口 ≥ 5 个：列表/详情/搜索/登录/注册/统计</div><div>✅ 6 个</div></div>
+    <div class="myq_song_row" style="cursor:default;grid-template-columns:1fr auto"><div class="myq_t">JS 效果 ≥ 6 个：轮播/tab/滚动监听/本地存储/表单校验/搜索过滤</div><div>✅ 6 个</div></div>
+    <div class="myq_song_row" style="cursor:default;grid-template-columns:1fr auto"><div class="myq_t">动画 ≥ 3 处：canvas 粒子 / transition 卡片 / animation 淡入</div><div>✅ 3 处</div></div>
+    <div class="myq_song_row" style="cursor:default;grid-template-columns:1fr auto"><div class="myq_t">登录注册 + 登录态保持 + 密码加密存储 + 图形验证码</div><div>✅ 已实现</div></div>
+    <div class="myq_song_row" style="cursor:default;grid-template-columns:1fr auto"><div class="myq_t">后台管理 3 实体 CRUD + 搜索 + 分页 + 鉴权拦截 + 仪表盘图表</div><div>✅ 已实现</div></div>
+    <div class="myq_song_row" style="cursor:default;grid-template-columns:1fr auto"><div class="myq_t">LLM 大模型调用：AI 音乐推荐（后端代理，不暴露 key）</div><div>✅ 已实现</div></div>
+  </div>
+
+  <h3 class="myq_section_title">目录结构</h3>
+  <div class="myq_lyrics" style="font-family:Consolas,monospace;font-size:13px">
+kuwo/
+├── index.html          首页（轮播 + 分类 + 推荐 + canvas 粒子）
+├── list.html           分类列表（tab + 分页）
+├── detail.html         歌曲详情（歌词 + 相关推荐）
+├── login.html          登录（校验 + 图形验证码）
+├── register.html       注册（校验 + 密码加密）
+├── profile.html        个人中心（收藏 + AI 推荐）
+├── search.html         搜索（过滤 + 历史）
+├── about.html          关于
+├── admin.html          后台管理（CRUD + 仪表盘）
+├── css/myq_style.css   公共样式
+├── js/myq_common.js    公共脚本
+├── lib/                Swiper / ECharts（本地）
+├── fonts/              iconfont 字体（本地）
+├── images/             封面图（本地）
+├── backend/            Node.js 后端（server.js + data/db.json）
+└── docs/               接口文档 / 数据库文档
+  </div>
+</div>
+<div id="myq_footer_wrap"></div>
+
+<script src="js/myq_common.js"></script>
+<script>myq_init_common('about');</script>
+</body>
+</html>

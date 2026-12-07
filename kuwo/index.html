@@ -1,0 +1,156 @@
+<!--
+  作者：马宇乾
+  建立时间：2026-12-07 10:00
+  使用模型：Trae
+  功能名称及简介：酷我音乐三级项目 · 首页 —— 顶部搜索、Swiper 轮播、分类宫格、推荐歌曲列表，含 canvas 粒子背景动画
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>酷我音乐 · 首页</title>
+<link rel="stylesheet" href="css/myq_style.css">
+<link rel="stylesheet" href="lib/swiper-bundle.min.css">
+</head>
+<body>
+<!-- canvas 粒子背景（动画：canvas） -->
+<canvas class="myq_particle_canvas" id="myqCanvas"></canvas>
+
+<div id="myq_header_wrap"></div>
+
+<div class="myq_container">
+  <!-- 搜索栏（回车跳转搜索页） -->
+  <div class="myq_search_bar">
+    <input type="text" id="myqSearchInput" placeholder="搜索歌曲、歌手、专辑…">
+    <button class="myq_btn" id="myqSearchBtn">搜索</button>
+  </div>
+
+  <!-- 轮播图（JS 效果：轮播） -->
+  <div class="swiper myq_banner" id="myqBanner">
+    <div class="swiper-wrapper" id="myqBannerWrap"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <!-- 分类宫格 -->
+  <h3 class="myq_section_title">音乐分类 <a href="list.html">全部 ›</a></h3>
+  <div class="myq_cat_grid" id="myqCatGrid"></div>
+
+  <!-- 推荐歌曲 -->
+  <h3 class="myq_section_title">为你推荐</h3>
+  <div class="myq_song_grid" id="myqRecommend"></div>
+</div>
+
+<div id="myq_footer_wrap"></div>
+
+<script src="lib/swiper-bundle.min.js"></script>
+<script src="js/myq_common.js"></script>
+<script>
+/* 作者：马宇乾 | 建立时间：2026-12-07 | 使用模型：Trae
+   功能：首页逻辑 —— 渲染分类宫格、轮播图、推荐列表，初始化 canvas 粒子背景与搜索跳转 */
+
+myq_init_common('index');
+
+/* ---- canvas 粒子背景：漂浮的音符圆点（动画：canvas） ---- */
+function myq_init_canvas() {
+  var myq_cv = document.getElementById('myqCanvas');
+  var myq_ctx = myq_cv.getContext('2d');
+  var myq_particles = [];
+  function myq_resize() {
+    myq_cv.width = window.innerWidth;
+    myq_cv.height = window.innerHeight;
+  }
+  myq_resize();
+  window.addEventListener('resize', myq_resize);
+  // 生成粒子
+  for (var i = 0; i < 28; i++) {
+    myq_particles.push({
+      x: Math.random() * myq_cv.width,
+      y: Math.random() * myq_cv.height,
+      r: Math.random() * 2.5 + 1,
+      vy: -(Math.random() * 0.6 + 0.2),
+      vx: (Math.random() - 0.5) * 0.3,
+      a: Math.random() * 0.5 + 0.2,
+    });
+  }
+  function myq_draw() {
+    myq_ctx.clearRect(0, 0, myq_cv.width, myq_cv.height);
+    myq_particles.forEach(function (p) {
+      p.y += p.vy; p.x += p.vx;
+      if (p.y < -10) { p.y = myq_cv.height + 10; p.x = Math.random() * myq_cv.width; }
+      myq_ctx.beginPath();
+      myq_ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      myq_ctx.fillStyle = 'rgba(255,138,61,' + p.a + ')';
+      myq_ctx.fill();
+    });
+    requestAnimationFrame(myq_draw);
+  }
+  myq_draw();
+}
+myq_init_canvas();
+
+/* ---- 渲染分类宫格（点击跳转列表页并带分类参数） ---- */
+function myq_render_categories() {
+  myq_fetch('/api/categories').then(function (res) {
+    if (res.code !== 0) return;
+    var myq_html = res.data.map(function (c) {
+      return '<div class="myq_cat_item" data-cat="' + c.id + '" data-name="' + c.name + '">' +
+        '<div class="myq_cat_icon">' + myq_cat_icon(c.name) + '</div>' +
+        '<div class="myq_cat_name">' + c.name + '</div></div>';
+    }).join('');
+    document.getElementById('myqCatGrid').innerHTML = myq_html;
+    // 绑定点击（tab 切换到对应分类）
+    document.querySelectorAll('.myq_cat_item').forEach(function (el) {
+      el.addEventListener('click', function () {
+        location.href = 'list.html?cat=' + el.getAttribute('data-cat');
+      });
+    });
+  });
+}
+
+/* ---- 渲染轮播图（取前 5 首歌封面） ---- */
+function myq_render_banner() {
+  myq_fetch('/api/songs/list?page=1&size=5').then(function (res) {
+    if (res.code !== 0) return;
+    var myq_slides = res.data.list.map(function (s) {
+      return '<div class="swiper-slide">' +
+        '<img src="images/' + s.cover + '" alt="' + s.title + '">' +
+        '<div class="myq_banner_text"><h3>' + s.title + '</h3><p>' + s.artist + ' · ' + s.album + '</p></div>' +
+      '</div>';
+    }).join('');
+    document.getElementById('myqBannerWrap').innerHTML = myq_slides;
+    new Swiper('#myqBanner', {
+      loop: true,
+      autoplay: { delay: 3200, disableOnInteraction: false },
+      pagination: { el: '.swiper-pagination', clickable: true },
+      speed: 600,
+    });
+  });
+}
+
+/* ---- 渲染推荐列表 ---- */
+function myq_render_recommend() {
+  myq_fetch('/api/songs/list?page=1&size=8').then(function (res) {
+    if (res.code !== 0) return;
+    document.getElementById('myqRecommend').innerHTML = res.data.list.map(myq_song_card_html).join('');
+  });
+}
+
+/* ---- 搜索跳转 ---- */
+function myq_do_search() {
+  var myq_kw = document.getElementById('myqSearchInput').value.trim();
+  if (!myq_kw) { myq_toast('请输入关键词'); return; }
+  myq_add_history(myq_kw);
+  location.href = 'search.html?kw=' + encodeURIComponent(myq_kw);
+}
+document.getElementById('myqSearchBtn').addEventListener('click', myq_do_search);
+document.getElementById('myqSearchInput').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter') myq_do_search();
+});
+
+myq_render_categories();
+myq_render_banner();
+myq_render_recommend();
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!--
+  作者：马宇乾
+  建立时间：2026-12-07 10:00
+  使用模型：Trae
+  功能名称及简介：酷我音乐三级项目 · 分类列表页 —— 顶部 tab 切换分类，歌曲列表展示 + 分页，数据来自 /api/songs/list
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>酷我音乐 · 分类列表</title>
+<link rel="stylesheet" href="css/myq_style.css">
+</head>
+<body>
+<div id="myq_header_wrap"></div>
+<div class="myq_container">
+  <h2 class="myq_page_title">🎵 音乐分类</h2>
+  <!-- 分类 tab（JS 效果：tab 选项卡） -->
+  <div class="myq_admin_tabs" id="myqCatTabs"></div>
+  <!-- 歌曲列表 -->
+  <div class="myq_song_list" id="myqSongList"></div>
+  <!-- 分页 -->
+  <div class="myq_pager" id="myqPager"></div>
+</div>
+<div id="myq_footer_wrap"></div>
+
+<script src="js/myq_common.js"></script>
+<script>
+/* 作者：马宇乾 | 建立时间：2026-12-07 | 使用模型：Trae
+   功能：列表页逻辑 —— 渲染分类 tab，切换分类后请求列表并分页展示 */
+
+myq_init_common('list');
+var myq_state = { cat: 0, page: 1, size: 10 };
+
+/* 读取 URL 中的 cat 参数（从首页分类宫格点进来时带参） */
+var myq_url_cat = new URLSearchParams(location.search).get('cat');
+if (myq_url_cat) myq_state.cat = parseInt(myq_url_cat);
+
+/* 渲染分类 tab */
+function myq_render_tabs() {
+  myq_fetch('/api/categories').then(function (res) {
+    if (res.code !== 0) return;
+    var myq_all = [{ id: 0, name: '全部' }].concat(res.data);
+    document.getElementById('myqCatTabs').innerHTML = myq_all.map(function (c) {
+      return '<button class="' + (c.id === myq_state.cat ? 'myq_active' : '') + '" data-cat="' + c.id + '">' +
+        myq_cat_icon(c.name) + ' ' + c.name + '</button>';
+    }).join('');
+    document.querySelectorAll('#myqCatTabs button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        myq_state.cat = parseInt(b.getAttribute('data-cat'));
+        myq_state.page = 1;
+        myq_render_tabs();
+        myq_load_list();
+      });
+    });
+  });
+}
+
+/* 渲染歌曲行 */
+function myq_song_row_html(myq_s, myq_i) {
+  var myq_fav = myq_is_fav(myq_s.id) ? '❤️' : '🤍';
+  return '<div class="myq_song_row" data-id="' + myq_s.id + '">' +
+    '<div class="myq_idx">' + ((myq_state.page - 1) * myq_state.size + myq_i + 1) + '</div>' +
+    '<img src="images/' + myq_s.cover + '" alt="">' +
+    '<div class="myq_t"><div>' + myq_s.title + '</div><div class="myq_sub">' + myq_s.artist + ' · ' + myq_s.album + '</div></div>' +
+    '<div class="myq_dur">' + myq_s.duration + '</div>' +
+    '<div class="myq_ops"><button class="myq_btn myq_ghost myq_fav_btn" data-id="' + myq_s.id + '" style="padding:4px 10px;font-size:12px">' + myq_fav + '</button></div>' +
+  '</div>';
+}
+
+/* 加载列表 */
+function myq_load_list() {
+  var myq_url = '/api/songs/list?page=' + myq_state.page + '&size=' + myq_state.size;
+  if (myq_state.cat) myq_url += '&categoryId=' + myq_state.cat;
+  myq_fetch(myq_url).then(function (res) {
+    if (res.code !== 0) { document.getElementById('myqSongList').innerHTML = '<div class="myq_empty">暂无数据</div>'; return; }
+    var myq_box = document.getElementById('myqSongList');
+    if (res.data.list.length === 0) { myq_box.innerHTML = '<div class="myq_empty">该分类暂无歌曲</div>'; }
+    else { myq_box.innerHTML = res.data.list.map(myq_song_row_html).join(''); }
+    myq_render_pager(res.data.total, res.data.totalPages);
+    // 收藏按钮（本地存储）
+    document.querySelectorAll('.myq_fav_btn').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var myq_id = parseInt(b.getAttribute('data-id'));
+        // 从当前页数据找歌曲对象
+        var myq_s = res.data.list.find(function (x) { return x.id === myq_id; });
+        var myq_added = myq_toggle_fav(myq_s);
+        b.innerHTML = myq_added ? '❤️' : '🤍';
+        myq_toast(myq_added ? '已收藏' : '已取消收藏');
+      });
+    });
+  });
+}
+
+/* 渲染分页 */
+function myq_render_pager(myq_total, myq_total_pages) {
+  var myq_pager = document.getElementById('myqPager');
+  if (myq_total_pages <= 1) { myq_pager.innerHTML = ''; return; }
+  var myq_html = '<button ' + (myq_state.page <= 1 ? 'disabled' : '') + ' data-p="' + (myq_state.page - 1) + '">上一页</button>';
+  for (var i = 1; i <= myq_total_pages; i++) {
+    myq_html += '<button class="' + (i === myq_state.page ? 'myq_active' : '') + '" data-p="' + i + '">' + i + '</button>';
+  }
+  myq_html += '<button ' + (myq_state.page >= myq_total_pages ? 'disabled' : '') + ' data-p="' + (myq_state.page + 1) + '">下一页</button>';
+  myq_pager.innerHTML = myq_html;
+  myq_pager.querySelectorAll('button[data-p]').forEach(function (b) {
+    if (b.disabled) return;
+    b.addEventListener('click', function () {
+      myq_state.page = parseInt(b.getAttribute('data-p'));
+      myq_load_list();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+}
+
+myq_render_tabs();
+myq_load_list();
+</script>
+</body>
+</html>
