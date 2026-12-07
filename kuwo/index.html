@@ -25,7 +25,7 @@
     <div class="myq_card_daily" onclick="location.href='list.html'">
       <span class="myq_q_date" id="myqDateTag">03 Dec</span>
       <div class="myq_q_title">每日推荐</div>
-      <div class="myq_q_sub">陈婧、aespa、乐…</div>
+      <div class="myq_q_sub">陈瑞、aespa、东 ▷</div>
       <img src="images/cover_1.jpg" alt="每日推荐">
     </div>
     <div class="myq_card_guess" onclick="location.href='list.html'">
@@ -48,6 +48,18 @@
   <!-- 每天听点好音乐（歌曲列表，第 3 首后插入广告横幅） -->
   <h3 class="myq_section_title">每天听点好音乐 🎵</h3>
   <div class="myq_song_list_v" id="myqRecommend"></div>
+
+  <!-- 发现宝藏歌单（参考图第二屏：3 列歌单卡片） -->
+  <h3 class="myq_section_title">发现宝藏歌单</h3>
+  <div class="myq_playlist_grid" id="myqPlaylists"></div>
+
+  <!-- 热门听吧（参考图：3 个色块入口） -->
+  <h3 class="myq_section_title">热门听吧</h3>
+  <div class="myq_tinba_grid">
+    <div class="myq_tinba_card myq_tinba_guess" onclick="location.href='list.html'">猜你喜欢</div>
+    <div class="myq_tinba_card myq_tinba_classic" onclick="location.href='list.html'">经典怀旧</div>
+    <div class="myq_tinba_card myq_tinba_pop" onclick="location.href='list.html'">网络流行</div>
+  </div>
 </div>
 
 <!-- 底部 Tab 栏（由公共脚本注入） -->
@@ -100,7 +112,7 @@ myq_init_canvas();
   if (myq_dt) myq_dt.textContent = String(myq_d.getDate()).padStart(2, '0') + ' ' + myq_months[myq_d.getMonth()];
 })();
 
-/* ---- 歌曲行 HTML（圆形封面 + 歌名 + 歌手副标题 + 爱心） ---- */
+/* ---- 歌曲行 HTML（方形封面 + 歌名 + 歌手副标题 + 爱心） ---- */
 function myq_row_html(s, idx) {
   var liked = myq_is_fav(s.id);
   var sub = '<span class="myq_r_tag">' + myq_fmt_num(s.plays) + '播放</span>';
@@ -123,9 +135,9 @@ function myq_ad_html() {
   '</div>';
 }
 
-/* ---- 渲染推荐列表：取 6 首，第 3 首后插入广告 ---- */
+/* ---- 渲染推荐列表：取 10 首，第 3 首后插入广告 ---- */
 function myq_render_recommend() {
-  myq_fetch('/api/songs/list?page=1&size=6').then(function (res) {
+  myq_fetch('/api/songs/list?page=1&size=10').then(function (res) {
     if (res.code !== 0) return;
     var html = '';
     res.data.list.forEach(function (s, i) {
@@ -155,6 +167,22 @@ function myq_render_recommend() {
   });
 }
 myq_render_recommend();
+
+/* ---- 发现宝藏歌单（3 列卡片，静态数据还原参考图） ---- */
+function myq_render_playlists() {
+  var myq_data = [
+    { cover: 'cover_3.jpg', title: '经典老歌 | 侧耳细听的旧日故事', count: '65.0万' },
+    { cover: 'cover_4.jpg', title: '伤感DJ | 去酒吧蹦迪安抚失恋的痛', count: '170.7万' },
+    { cover: 'cover_5.jpg', title: '草原情歌 | 我和草原有个约定', count: '10.0万' },
+  ];
+  var html = myq_data.map(function (p) {
+    return '<div class="myq_playlist_card" onclick="location.href=\'list.html\'">' +
+      '<div class="myq_pl_cover"><img src="images/' + p.cover + '" alt=""><span class="myq_pl_count">▶ ' + p.count + '</span></div>' +
+      '<div class="myq_pl_title">' + p.title + '</div></div>';
+  }).join('');
+  document.getElementById('myqPlaylists').innerHTML = html;
+}
+myq_render_playlists();
 </script>
 </body>
 </html>

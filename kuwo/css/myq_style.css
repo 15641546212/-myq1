@@ -203,16 +203,21 @@ body.myq_wide .myq_container { padding: 0 20px; }
   position: relative;
   overflow: hidden;
   cursor: pointer;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.myq_card_daily::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 62%;
+  background: linear-gradient(to top, rgba(0,0,0,0.78), transparent); z-index: 1;
 }
 .myq_card_daily .myq_q_date {
-  display: inline-block; background: rgba(0,0,0,0.25); border-radius: 6px;
-  padding: 2px 7px; font-size: 11px; font-weight: 700;
+  display: inline-block; background: rgba(0,0,0,0.35); border-radius: 6px;
+  padding: 2px 7px; font-size: 11px; font-weight: 700; position: relative; z-index: 2; align-self: flex-start;
 }
-.myq_card_daily .myq_q_title { font-size: 16px; font-weight: 700; margin-top: 6px; }
-.myq_card_daily .myq_q_sub { font-size: 10px; opacity: 0.85; margin-top: 4px; }
+.myq_card_daily .myq_q_title { font-size: 16px; font-weight: 700; margin-top: 6px; position: relative; z-index: 2; }
+.myq_card_daily .myq_q_sub { font-size: 10px; opacity: 0.9; margin-top: 4px; position: relative; z-index: 2; }
 .myq_card_daily img {
-  position: absolute; right: -6px; bottom: -6px; width: 70px; height: 70px;
-  border-radius: 8px; object-fit: cover; opacity: 0.95;
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  border-radius: 0; object-fit: cover; opacity: 0.95; z-index: 0;
 }
 .myq_card_guess {
   border-radius: 12px; overflow: hidden; position: relative; cursor: pointer;
@@ -247,7 +252,7 @@ body.myq_wide .myq_container { padding: 0 20px; }
 }
 .myq_song_row_v:last-child { border-bottom: none; }
 .myq_song_row_v .myq_r_cover {
-  width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+  width: 48px; height: 48px; border-radius: 8px; flex-shrink: 0;
   object-fit: cover; background: var(--myq-card-2);
 }
 .myq_song_row_v .myq_r_info { flex: 1; min-width: 0; }
@@ -435,8 +440,15 @@ body.myq_wide .myq_player { max-width: 1100px; }
 .myq_player .myq_p_info { flex: 1; min-width: 0; }
 .myq_player .myq_p_info .myq_p_title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .myq_player .myq_p_info .myq_p_artist { font-size: 11px; color: var(--myq-text-2); }
-.myq_player .myq_p_ctrl { display: flex; gap: 8px; }
+.myq_player .myq_p_ctrl { display: flex; gap: 6px; align-items: center; }
 .myq_player .myq_p_ctrl button { width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--myq-primary); color: #fff; cursor: pointer; font-size: 13px; }
+.myq_player .myq_p_ctrl .myq_list_btn { background: transparent; color: var(--myq-text-2); font-size: 16px; width: 30px; height: 30px; }
+.myq_tabbar .myq_tb_kbadge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%; background: #ffcc00; color: #000;
+  font-size: 13px; font-weight: 800; line-height: 1;
+}
+.myq_tabbar a.myq_active .myq_tb_kbadge { background: var(--myq-primary); color: #fff; }
 
 /* ============================================================
    底部 Tab 栏（参考图：首页/HiFi/赚钱/会员/我的）
@@ -475,6 +487,32 @@ body.myq_wide .myq_tabbar { max-width: 1100px; }
   background: var(--myq-card-2); font-size: 14px; color: var(--myq-text); outline: none;
 }
 .myq_search_bar input:focus { border-color: var(--myq-primary); background: #fff; }
+
+/* 首页 · 发现宝藏歌单（3 列卡片：封面 + 播放量 + 两行标题） */
+.myq_playlist_grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.myq_playlist_card { cursor: pointer; }
+.myq_playlist_card .myq_pl_cover {
+  position: relative; width: 100%; aspect-ratio: 1/1; border-radius: 8px; overflow: hidden;
+}
+.myq_playlist_card .myq_pl_cover img { width: 100%; height: 100%; object-fit: cover; }
+.myq_playlist_card .myq_pl_count {
+  position: absolute; left: 6px; bottom: 6px; color: #fff; font-size: 10px; font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.7); display: flex; align-items: center; gap: 2px;
+}
+.myq_playlist_card .myq_pl_title {
+  font-size: 12px; font-weight: 500; margin-top: 6px; line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* 首页 · 热门听吧（3 个色块入口） */
+.myq_tinba_grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.myq_tinba_card {
+  border-radius: 10px; padding: 24px 10px; color: #fff; font-weight: 700;
+  font-size: 14px; text-align: center; cursor: pointer;
+}
+.myq_tinba_guess { background: linear-gradient(135deg, #5cc7c2, #3ba39e); }
+.myq_tinba_classic { background: linear-gradient(135deg, #7ec850, #4e9e2e); }
+.myq_tinba_pop { background: linear-gradient(135deg, #5b8def, #3b6fd4); }
 
 /* 响应式：小屏填满 */
 @media (max-width: 480px) {

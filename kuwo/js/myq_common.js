@@ -103,22 +103,17 @@ function myq_render_footer() {
   var myq_path = location.pathname;
   function myq_is(p) { return myq_path.indexOf(p) !== -1; }
   var myq_tabs = [
-    { k: 'index.html', t: '首页', icon: '🏠' },
-    { k: 'list.html', t: '分类', icon: '🎧' },
-    { k: 'search.html', t: '搜索', icon: '🔍' },
-    { k: 'about.html', t: '关于', icon: 'ℹ️' },
+    { k: 'index.html', t: '首页', icon: '<span class="myq_tb_kbadge">K</span>' },
+    { k: 'list.html', t: 'HiFi', icon: '🎧' },
+    { k: 'search.html', t: '赚钱', icon: '💰' },
+    { k: 'about.html', t: '1元开会员', icon: '💎' },
     { k: 'profile.html', t: '我的', icon: '👤' },
   ];
   var myq_tb = myq_tabs.map(function (t) {
     return '<a href="' + t.k + '" class="' + (myq_is(t.k) ? 'myq_active' : '') + '">' +
       '<span class="myq_tb_icon">' + t.icon + '</span><span class="myq_tb_k">' + t.t + '</span></a>';
   }).join('');
-  myq_wrap.innerHTML =
-    '<div class="myq_foot_info">' +
-      '酷我音乐 · 三级项目 | 马宇乾 24001010607 | 本地数据驱动，无外部 CDN<br>' +
-      '<a href="index.html">返回首页</a> · <a href="admin.html">后台管理</a>' +
-    '</div>' +
-    '<nav class="myq_tabbar">' + myq_tb + '</nav>';
+  myq_wrap.innerHTML = '<nav class="myq_tabbar">' + myq_tb + '</nav>';
 }
 
 /* ---------- 滚动监听：导航吸顶阴影 + 返回顶部按钮 ---------- */
@@ -165,6 +160,24 @@ function myq_song_card_html(myq_s) {
   '</div>';
 }
 
+/* ---------- 默认底部播放条（全站常驻，还原 App：封面旋转 + 标题 + 播放/列表按钮） ---------- */
+function myq_init_player() {
+  if (document.getElementById('myq_player')) return;
+  var myq_p = document.createElement('div');
+  myq_p.id = 'myq_player';
+  myq_p.className = 'myq_player';
+  // 本地有正在播放的歌曲则恢复，否则显示默认
+  var myq_s = JSON.parse(localStorage.getItem('myq_nowplaying') || 'null');
+  var myq_cover = myq_s ? myq_s.cover : 'cover_1.jpg';
+  var myq_title = myq_s ? myq_s.title : '酷我音乐';
+  var myq_artist = myq_s ? myq_s.artist : '好音质·用酷我';
+  myq_p.innerHTML =
+    '<img src="images/' + myq_cover + '" alt="">' +
+    '<div class="myq_p_info"><div class="myq_p_title">' + myq_title + '</div><div class="myq_p_artist">' + myq_artist + '</div></div>' +
+    '<div class="myq_p_ctrl"><button id="myqPlayBtn">▶</button><button class="myq_list_btn" title="播放列表">☰</button></div>';
+  document.body.appendChild(myq_p);
+}
+
 /* ---------- 底部播放条（点击歌曲后显示） ---------- */
 function myq_show_player(myq_s) {
   var myq_p = document.getElementById('myq_player');
@@ -177,7 +190,7 @@ function myq_show_player(myq_s) {
   myq_p.innerHTML =
     '<img src="images/' + myq_s.cover + '" alt="">' +
     '<div class="myq_p_info"><div class="myq_p_title">' + myq_s.title + '</div><div class="myq_p_artist">' + myq_s.artist + '</div></div>' +
-    '<div class="myq_p_ctrl"><button id="myqPlayBtn">▶</button></div>';
+    '<div class="myq_p_ctrl"><button id="myqPlayBtn">▶</button><button class="myq_list_btn" title="播放列表">☰</button></div>';
   localStorage.setItem('myq_nowplaying', JSON.stringify(myq_s));
   myq_toast('正在播放：' + myq_s.title);
 }
@@ -189,6 +202,7 @@ function myq_init_common(myq_active) {
   myq_render_header(myq_active);
   myq_render_footer();
   myq_init_scroll();
+  myq_init_player();
   // 全局委托：点击歌曲卡片跳转详情
   document.addEventListener('click', function (e) {
     var myq_card = e.target.closest('.myq_song_card');
