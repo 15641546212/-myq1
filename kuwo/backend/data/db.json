@@ -1,0 +1,388 @@
+{
+  "categories": [
+    {
+      "id": 1,
+      "name": "流行",
+      "icon": "icon-liuxing",
+      "color": "#ff6a00"
+    },
+    {
+      "id": 2,
+      "name": "摇滚",
+      "icon": "icon-yaogun",
+      "color": "#e53935"
+    },
+    {
+      "id": 3,
+      "name": "民谣",
+      "icon": "icon-minyao",
+      "color": "#8bc34a"
+    },
+    {
+      "id": 4,
+      "name": "电子",
+      "icon": "icon-dianzi",
+      "color": "#2196f3"
+    },
+    {
+      "id": 5,
+      "name": "古典",
+      "icon": "icon-gudian",
+      "color": "#ffb300"
+    },
+    {
+      "id": 6,
+      "name": "说唱",
+      "icon": "icon-shuochang",
+      "color": "#7e57c2"
+    },
+    {
+      "id": 7,
+      "name": "爵士",
+      "icon": "icon-jueshi",
+      "color": "#5d4037"
+    },
+    {
+      "id": 8,
+      "name": "轻音乐",
+      "icon": "icon-qingyinyue",
+      "color": "#26a69a"
+    }
+  ],
+  "songs": [
+    {
+      "id": 1,
+      "title": "晴天",
+      "artist": "周杰伦",
+      "categoryId": 1,
+      "cover": "cover_1.jpg",
+      "duration": "04:29",
+      "album": "叶惠美",
+      "plays": 9823000,
+      "likes": 45200,
+      "releaseDate": "2003-07-31",
+      "lyrics": "故事的小黄花\n从出生那年就飘着\n童年的荡秋千\n随记忆一直晃到现在\n吹着前奏望着天空\n我想起花瓣试着掉落"
+    },
+    {
+      "id": 2,
+      "title": "起风了",
+      "artist": "买辣椒也用券",
+      "categoryId": 1,
+      "cover": "cover_2.jpg",
+      "duration": "05:26",
+      "album": "起风了",
+      "plays": 7654000,
+      "likes": 38900,
+      "releaseDate": "2017-02-22",
+      "lyrics": "这一路上走走停停\n顺着少年漂流的痕迹\n迈出车站的前一刻\n竟有些犹豫\n不禁笑这近乡情怯\n仍无可避免"
+    },
+    {
+      "id": 3,
+      "title": "后来",
+      "artist": "刘若英",
+      "categoryId": 1,
+      "cover": "cover_3.jpg",
+      "duration": "05:40",
+      "album": "我等你",
+      "plays": 6543000,
+      "likes": 33400,
+      "releaseDate": "1999-11-01",
+      "lyrics": "后来\n我总算学会了如何去爱\n可惜你早已远去\n消失在人海\n后来\n终于在眼泪中明白\n有些人一旦错过就不再"
+    },
+    {
+      "id": 4,
+      "title": "夜曲",
+      "artist": "周杰伦",
+      "categoryId": 2,
+      "cover": "cover_4.jpg",
+      "duration": "03:46",
+      "album": "十一月的萧邦",
+      "plays": 8932000,
+      "likes": 41000,
+      "releaseDate": "2005-11-01",
+      "lyrics": "一群嗜血的蚂蚁\n被腐肉所吸引\n我面无表情\n看孤独的风景\n失去你爱恨开始分明\n失去你还有什么事好关心"
+    },
+    {
+      "id": 5,
+      "title": "光辉岁月",
+      "artist": "Beyond",
+      "categoryId": 2,
+      "cover": "cover_5.jpg",
+      "duration": "05:23",
+      "album": "命运派对",
+      "plays": 7123000,
+      "likes": 36700,
+      "releaseDate": "1990-09-01",
+      "lyrics": "钟声响起归家的讯号\n在他生命里\n仿佛带点唏嘘\n黑色肌肤给他的意义\n是一生奉献肤色斗争中"
+    },
+    {
+      "id": 6,
+      "title": "怒放的生命",
+      "artist": "汪峰",
+      "categoryId": 2,
+      "cover": "cover_6.jpg",
+      "duration": "04:30",
+      "album": "怒放的生命",
+      "plays": 5890000,
+      "likes": 29800,
+      "releaseDate": "2005-12-28",
+      "lyrics": "曾经多少次跌倒在路上\n曾经多少次折断过翅膀\n如今我已不再感到彷徨\n我想超越这平凡的生活"
+    },
+    {
+      "id": 7,
+      "title": "成都",
+      "artist": "赵雷",
+      "categoryId": 3,
+      "cover": "cover_1.jpg",
+      "duration": "05:28",
+      "album": "无法长大",
+      "plays": 8120000,
+      "likes": 40200,
+      "releaseDate": "2016-12-21",
+      "lyrics": "让我掉下眼泪的\n不止昨夜的酒\n让我依依不舍的\n不止你的温柔\n余路还要走多久\n你攥着我的手"
+    },
+    {
+      "id": 8,
+      "title": "南山南",
+      "artist": "马頔",
+      "categoryId": 3,
+      "cover": "cover_2.jpg",
+      "duration": "05:25",
+      "album": "孤岛",
+      "plays": 6780000,
+      "likes": 34500,
+      "releaseDate": "2014-09-26",
+      "lyrics": "你在南方的艳阳里\n大雪纷飞\n我在北方的寒夜里\n四季如春\n如果天黑之前来得及\n我要忘了你的眼睛"
+    },
+    {
+      "id": 9,
+      "title": "安和桥",
+      "artist": "宋冬野",
+      "categoryId": 3,
+      "cover": "cover_3.jpg",
+      "duration": "05:39",
+      "album": "安和桥北",
+      "plays": 5980000,
+      "likes": 30100,
+      "releaseDate": "2013-08-26",
+      "lyrics": "让我再看你一遍\n从南到北\n像是被五环路蒙住的双眼\n请你再讲一遍\n关于那天\n抱着盒子的姑娘和擦汗的男人"
+    },
+    {
+      "id": 10,
+      "title": "Faded",
+      "artist": "Alan Walker",
+      "categoryId": 4,
+      "cover": "cover_4.jpg",
+      "duration": "03:32",
+      "album": "Different World",
+      "plays": 12300000,
+      "likes": 61200,
+      "releaseDate": "2015-12-04",
+      "lyrics": "You were the shadow to my light\nDid you feel us\nAnother start\nYou fade away\nAfraid our aim is out of sight"
+    },
+    {
+      "id": 11,
+      "title": "Alone",
+      "artist": "Marshmello",
+      "categoryId": 4,
+      "cover": "cover_5.jpg",
+      "duration": "04:33",
+      "album": "Alone",
+      "plays": 9870000,
+      "likes": 48900,
+      "releaseDate": "2016-05-06",
+      "lyrics": "I'm so alone\nNothing feels like home\nI'm so alone\nTrying to find my way back home to you"
+    },
+    {
+      "id": 12,
+      "title": "The Spectre",
+      "artist": "Alan Walker",
+      "categoryId": 4,
+      "cover": "cover_6.jpg",
+      "duration": "03:13",
+      "album": "The Spectre",
+      "plays": 7650000,
+      "likes": 37800,
+      "releaseDate": "2017-09-15",
+      "lyrics": "Hello, hello\nCan you hear me as I scream your name\nHello, hello\nDo you need me, do you want me anymore"
+    },
+    {
+      "id": 13,
+      "title": "致爱丽丝",
+      "artist": "贝多芬",
+      "categoryId": 5,
+      "cover": "cover_1.jpg",
+      "duration": "03:00",
+      "album": "古典精选",
+      "plays": 4320000,
+      "likes": 21800,
+      "releaseDate": "1810-01-01",
+      "lyrics": "（钢琴曲，无歌词）\n优雅的旋律在指尖流淌\n像一封写给爱丽丝的情书"
+    },
+    {
+      "id": 14,
+      "title": "卡农",
+      "artist": "帕赫贝尔",
+      "categoryId": 5,
+      "cover": "cover_2.jpg",
+      "duration": "05:30",
+      "album": "古典精选",
+      "plays": 5120000,
+      "likes": 25600,
+      "releaseDate": "1680-01-01",
+      "lyrics": "（弦乐曲，无歌词）\n庄严而温暖的声部交织\n是永恒循环的和谐之美"
+    },
+    {
+      "id": 15,
+      "title": "月光奏鸣曲",
+      "artist": "贝多芬",
+      "categoryId": 5,
+      "cover": "cover_3.jpg",
+      "duration": "06:30",
+      "album": "古典精选",
+      "plays": 3980000,
+      "likes": 19900,
+      "releaseDate": "1802-01-01",
+      "lyrics": "（钢琴奏鸣曲，无歌词）\n第一乐章如月光洒在湖面\n静谧中涌动着深沉的情感"
+    },
+    {
+      "id": 16,
+      "title": "野狼disco",
+      "artist": "宝石Gem",
+      "categoryId": 6,
+      "cover": "cover_4.jpg",
+      "duration": "03:59",
+      "album": "野狼disco",
+      "plays": 10230000,
+      "likes": 50800,
+      "releaseDate": "2019-09-02",
+      "lyrics": "心里的花我想要带你回家\n在那深夜酒吧\n哪管它是真是假\n请你尽情摇摆忘记钟意的他"
+    },
+    {
+      "id": 17,
+      "title": "星球坠落",
+      "artist": "艾热",
+      "categoryId": 6,
+      "cover": "cover_5.jpg",
+      "duration": "03:45",
+      "album": "星球坠落",
+      "plays": 6780000,
+      "likes": 33900,
+      "releaseDate": "2018-08-08",
+      "lyrics": "想摘下星星给你\n摘下月亮给你\n摘下太阳给你\n你想要我都给你"
+    },
+    {
+      "id": 18,
+      "title": "目不转睛",
+      "artist": "王以太",
+      "categoryId": 6,
+      "cover": "cover_6.jpg",
+      "duration": "03:20",
+      "album": "Feel & Sight",
+      "plays": 5430000,
+      "likes": 27200,
+      "releaseDate": "2018-05-20",
+      "lyrics": "我正在看着你\n看着你目不转睛\n你丢的爱正在看你\n等待你认领"
+    },
+    {
+      "id": 19,
+      "title": "Take Five",
+      "artist": "Dave Brubeck",
+      "categoryId": 7,
+      "cover": "cover_1.jpg",
+      "duration": "05:24",
+      "album": "Time Out",
+      "plays": 3210000,
+      "likes": 16100,
+      "releaseDate": "1959-01-01",
+      "lyrics": "（爵士演奏曲，无歌词）\n5/4拍的经典节奏\n萨克斯与钢琴的即兴对话"
+    },
+    {
+      "id": 20,
+      "title": "So What",
+      "artist": "Miles Davis",
+      "categoryId": 7,
+      "cover": "cover_2.jpg",
+      "duration": "09:22",
+      "album": "Kind of Blue",
+      "plays": 4120000,
+      "likes": 20600,
+      "releaseDate": "1959-08-17",
+      "lyrics": "（爵士演奏曲，无歌词）\n调式爵士的巅峰之作\n冷静而深邃的夜色氛围"
+    },
+    {
+      "id": 21,
+      "title": "Fly Me To The Moon",
+      "artist": "Frank Sinatra",
+      "categoryId": 7,
+      "cover": "cover_3.jpg",
+      "duration": "02:27",
+      "album": "It Might as Well Be Swing",
+      "plays": 5670000,
+      "likes": 28400,
+      "releaseDate": "1964-01-01",
+      "lyrics": "Fly me to the moon\nLet me play among the stars\nLet me see what spring is like\nOn a-Jupiter and Mars"
+    },
+    {
+      "id": 22,
+      "title": "天空之城",
+      "artist": "久石让",
+      "categoryId": 8,
+      "cover": "cover_4.jpg",
+      "duration": "04:14",
+      "album": "天空之城",
+      "plays": 7890000,
+      "likes": 39500,
+      "releaseDate": "1986-08-02",
+      "lyrics": "（电影配乐，无歌词）\n漂浮在云端的城堡\n纯净而忧伤的童话旋律"
+    },
+    {
+      "id": 23,
+      "title": "菊次郎的夏天",
+      "artist": "久石让",
+      "categoryId": 8,
+      "cover": "cover_5.jpg",
+      "duration": "03:47",
+      "album": "菊次郎的夏天",
+      "plays": 9010000,
+      "likes": 45100,
+      "releaseDate": "1999-05-26",
+      "lyrics": "（电影配乐，无歌词）\n夏天的风拂过稻田\n明亮又温暖的童年记忆"
+    },
+    {
+      "id": 24,
+      "title": "秋日私语",
+      "artist": "理查德·克莱德曼",
+      "categoryId": 8,
+      "cover": "cover_6.jpg",
+      "duration": "03:20",
+      "album": "命运",
+      "plays": 4560000,
+      "likes": 22800,
+      "releaseDate": "1978-01-01",
+      "lyrics": "（钢琴曲，无歌词）\n落叶纷飞的秋日午后\n浪漫而略带惆怅的低语"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "passwordHash": "e290f4b62b01ad14bb550abd063f54b2233e70cc42741275da286cf7d75fbc99",
+      "salt": "myq_salt_admin",
+      "nickname": "管理员",
+      "email": "admin@kuwo.com",
+      "role": "admin",
+      "createdAt": "2026-01-01 00:00:00"
+    },
+    {
+      "id": 2,
+      "username": "myqtest",
+      "passwordHash": "48ebc0b98b81b0839262c47f935dac27a1f843d736f3aa9ff480c7a0d4bea045",
+      "salt": "myq_salt_test",
+      "nickname": "音乐小达人",
+      "email": "test@kuwo.com",
+      "role": "user",
+      "createdAt": "2026-06-01 12:00:00"
+    }
+  ]
+}
