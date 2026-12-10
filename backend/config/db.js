@@ -14,6 +14,7 @@ const myq_pool = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   charset: 'utf8mb4',
+  allowPublicKeyRetrieval: true, // MySQL8 默认 caching_sha2_password，本地无 TLS 时需允许获取公钥
   dateStrings: true, // DATE/DATETIME 以字符串返回（如 2003-07-31），避免前端收到 Date 对象
 });
 

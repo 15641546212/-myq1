@@ -137,9 +137,17 @@ ul { list-style: none; }
   background: #3b82f6; color: #fff;
   font-size: 9px; padding: 1px 5px; border-radius: 8px;
 }
+/* 顶栏第三行：用户 + 双12 活动入口 */
+.myq_app_userrow {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 14px 10px;
+}
+.myq_app_user { text-decoration: none; }
+.myq_app_badge.myq_b_crown { background: linear-gradient(135deg, #ffd76a, #f0b429); color: #6b3d00; }
+.myq_app_badge.myq_b_k { background: #3b82f6; }
 .myq_app_promo {
   font-size: 11px; color: var(--myq-primary); font-weight: 600;
-  margin-left: 8px; white-space: nowrap;
+  margin-left: 8px; white-space: nowrap; text-decoration: none;
 }
 
 /* ============================================================
@@ -203,7 +211,8 @@ body.myq_wide .myq_container { padding: 0 20px; }
   position: relative;
   overflow: hidden;
   cursor: pointer;
-  display: flex; flex-direction: column; justify-content: space-between;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding-bottom: 12px;
 }
 .myq_card_daily::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 62%;
@@ -211,7 +220,8 @@ body.myq_wide .myq_container { padding: 0 20px; }
 }
 .myq_card_daily .myq_q_date {
   display: inline-block; background: rgba(0,0,0,0.35); border-radius: 6px;
-  padding: 2px 7px; font-size: 11px; font-weight: 700; position: relative; z-index: 2; align-self: flex-start;
+  padding: 2px 7px; font-size: 11px; font-weight: 700; z-index: 2;
+  position: absolute; top: 10px; left: 10px;
 }
 .myq_card_daily .myq_q_title { font-size: 16px; font-weight: 700; margin-top: 6px; position: relative; z-index: 2; }
 .myq_card_daily .myq_q_sub { font-size: 10px; opacity: 0.9; margin-top: 4px; position: relative; z-index: 2; }
@@ -239,6 +249,54 @@ body.myq_wide .myq_container { padding: 0 20px; }
 .myq_card_stack .myq_q_small .myq_q_icon { font-size: 20px; margin-bottom: 2px; display: flex; }
 .myq_q_collect { background: linear-gradient(135deg, #ff6a00, #ff8a3d); }
 .myq_q_new { background: linear-gradient(135deg, #ffb347, #ff6a00); }
+
+/* 首页 · 快捷入口横滑行（参考图：2 张大卡 + 两组小卡，超出可滑动） */
+.myq_qs_row {
+  display: flex; gap: 8px; overflow-x: auto; margin-top: 10px;
+  padding-bottom: 4px; scrollbar-width: none;
+}
+.myq_qs_row::-webkit-scrollbar { display: none; }
+.myq_qs_row .myq_qs_big { flex: 0 0 148px; height: 174px; }
+.myq_qs_smallcol {
+  flex: 0 0 86px; display: grid; grid-template-rows: 1fr 1fr; gap: 8px;
+}
+.myq_qs_row .myq_q_small {
+  border-radius: 12px; padding: 9px 8px; color: #fff; font-weight: 700;
+  display: flex; flex-direction: column; justify-content: space-between;
+  align-items: flex-start; cursor: pointer; overflow: hidden;
+}
+.myq_qs_row .myq_q_small .myq_q_icon { display: flex; font-size: 18px; line-height: 1; }
+.myq_qs_row .myq_q_small .myq_q_small_t { font-size: 12px; line-height: 1.2; }
+.myq_q_fm { background: linear-gradient(135deg, #8a5cf6, #6d3fc0); }
+.myq_q_hotrank { background: linear-gradient(135deg, #ffb347, #e08c1a); }
+.myq_q_en {
+  font-size: 7px; letter-spacing: 1px; opacity: 0.85;
+  position: absolute; left: 12px; top: 40px; z-index: 2;
+}
+
+/* 首页 · 会员促销横幅（参考图：会员买1年送6个月） */
+.myq_mbanner {
+  position: relative; display: flex; align-items: center; overflow: hidden;
+  height: 82px; margin-top: 12px; border-radius: 12px;
+  background: linear-gradient(120deg, #eaf4ff 0%, #cfe6ff 55%, #b7d8fb 100%);
+  text-decoration: none;
+}
+.myq_mbanner img {
+  position: absolute; right: -6px; top: -10px; width: 118px; height: 118px;
+  object-fit: cover; border-radius: 50%; opacity: 0.95;
+}
+.myq_mb_txt { padding-left: 14px; position: relative; z-index: 1; }
+.myq_mb_main { font-size: 18px; font-weight: 800; color: #1f4f86; letter-spacing: 0.5px; }
+.myq_mb_main em { font-style: normal; color: #ff3b30; }
+.myq_mb_sub { font-size: 10px; color: #5b7fa6; margin-top: 4px; letter-spacing: 1px; }
+.myq_mb_btn {
+  position: absolute; right: 10px; bottom: 8px; z-index: 2;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(135deg, #ffe08a, #f5b731); color: #8a4b00;
+  font-size: 13px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
 
 /* ============================================================
    首页 · 推荐歌曲列表行（参考图：圆形封面 + 歌名 + 歌手 + 爱心）
@@ -426,14 +484,15 @@ body.myq_wide .myq_container { padding: 0 20px; }
    底部播放条（固定在 Tab 栏上方）
    ============================================================ */
 .myq_player {
-  position: fixed; left: 50%; transform: translateX(-50%); bottom: 56px;
-  width: 100%; max-width: 480px;
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 58px;
+  width: calc(100% - 24px); max-width: 456px;
   display: flex; align-items: center; gap: 10px;
-  background: rgba(255,255,255,0.97);
+  background: rgba(240,245,253,0.94);
   backdrop-filter: blur(10px);
-  border-top: 1px solid var(--myq-border);
-  padding: 7px 14px; z-index: 95;
-  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  border: 1px solid rgba(255,255,255,0.75);
+  border-radius: 24px;
+  padding: 7px 12px; z-index: 95;
+  box-shadow: 0 6px 20px rgba(20,40,80,0.12);
 }
 body.myq_wide .myq_player { max-width: 1100px; }
 .myq_player img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; animation: myq_spin 8s linear infinite; }
@@ -443,6 +502,11 @@ body.myq_wide .myq_player { max-width: 1100px; }
 .myq_player .myq_p_ctrl { display: flex; gap: 6px; align-items: center; }
 .myq_player .myq_p_ctrl button { width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--myq-primary); color: #fff; cursor: pointer; font-size: 13px; }
 .myq_player .myq_p_ctrl .myq_list_btn { background: transparent; color: var(--myq-text-2); font-size: 16px; width: 30px; height: 30px; }
+/* 播放中：深色圆形暂停按钮；暂停：橙色圆形播放按钮 */
+.myq_player .myq_p_ctrl #myqPlayBtn { display: flex; align-items: center; justify-content: center; }
+.myq_player.myq_p_playing .myq_p_ctrl #myqPlayBtn { background: #33415c; }
+.myq_player.myq_p_playing img { animation-play-state: running; }
+.myq_player:not(.myq_p_playing) img { animation-play-state: paused; }
 .myq_tabbar .myq_tb_kbadge {
   display: inline-flex; align-items: center; justify-content: center;
   width: 22px; height: 22px; border-radius: 50%; background: #ffcc00; color: #000;
@@ -507,9 +571,11 @@ body.myq_wide .myq_tabbar { max-width: 1100px; }
 /* 首页 · 热门听吧（3 个色块入口） */
 .myq_tinba_grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .myq_tinba_card {
-  border-radius: 10px; padding: 24px 10px; color: #fff; font-weight: 700;
-  font-size: 14px; text-align: center; cursor: pointer;
+  border-radius: 10px; padding: 18px 12px; color: #fff; font-weight: 700;
+  font-size: 15px; text-align: center; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
 }
+.myq_tinba_card span { font-size: 10px; font-weight: 500; opacity: 0.85; }
 .myq_tinba_guess { background: linear-gradient(135deg, #5cc7c2, #3ba39e); }
 .myq_tinba_classic { background: linear-gradient(135deg, #7ec850, #4e9e2e); }
 .myq_tinba_pop { background: linear-gradient(135deg, #5b8def, #3b6fd4); }
@@ -640,3 +706,211 @@ body.myq_vip_body .myq_back_top { background: #8a5cf6; box-shadow: 0 4px 12px rg
 .myq_vip_promo_red .t { font-size: 10px; color: rgba(255,255,255,0.85); position: relative; z-index: 1; }
 .myq_vip_promo_red .b { font-size: 15px; font-weight: 800; color: #ffd76a; margin-top: 4px; position: relative; z-index: 1; line-height: 1.25; }
 .myq_vip_foot { text-align: center; font-size: 10px; color: rgba(255,255,255,0.35); padding: 10px 0 4px; }
+
+/* ============================================================
+   播放页（detail_player.html）—— 全屏播放：封面 + 信息 + 进度 + 控制
+   ============================================================ */
+body.myq_play_body {
+  background: #2f3d59; color: #fff; min-height: 100vh;
+  padding-bottom: 30px; overflow-x: hidden;
+}
+/* 封面模糊铺底 + 深色遮罩 */
+.myq_play_bg {
+  position: fixed; inset: -40px; z-index: -2;
+  background-size: cover; background-position: center;
+  filter: blur(46px) brightness(0.55) saturate(1.15);
+  transform: scale(1.15);
+}
+.myq_play_mask {
+  position: fixed; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(47,61,89,0.55) 0%, rgba(38,49,72,0.80) 45%, rgba(30,39,58,0.94) 100%);
+}
+.myq_play_top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 18px 4px;
+}
+.myq_play_icon {
+  width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer;
+  background: rgba(255,255,255,0.14); color: #fff;
+  display: flex; align-items: center; justify-content: center; text-decoration: none;
+}
+.myq_play_top_t { font-size: 13px; color: rgba(255,255,255,0.75); letter-spacing: 1px; }
+.myq_play_main { padding: 0 20px; }
+.myq_play_cover {
+  width: 100%; aspect-ratio: 1 / 1; margin-top: 10px;
+  border-radius: 16px; overflow: hidden;
+  box-shadow: 0 18px 44px rgba(0,0,0,0.42);
+  background: rgba(255,255,255,0.08);
+}
+.myq_play_cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.myq_play_title { font-size: 21px; font-weight: 700; margin-top: 26px; line-height: 1.3; }
+.myq_play_artist_row {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.72);
+}
+.myq_play_tag {
+  font-size: 10px; padding: 2px 7px; border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.35); color: rgba(255,255,255,0.8);
+}
+.myq_play_metawrap { position: relative; }
+.myq_play_meta { margin-top: 14px; font-size: 12px; line-height: 1.9; color: rgba(255,255,255,0.62); }
+.myq_play_pill {
+  position: absolute; right: 0; top: 12px; font-size: 11px;
+  padding: 4px 10px; border-radius: 12px 12px 2px 12px;
+  background: rgba(255,255,255,0.14); color: rgba(255,255,255,0.85);
+}
+.myq_play_actions {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 20px 6px 4px;
+}
+.myq_play_actions button {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  border: none; background: transparent; color: rgba(255,255,255,0.9);
+  font-size: 10px; cursor: pointer; flex: 1;
+}
+.myq_play_actions button svg { width: 24px; height: 24px; }
+.myq_play_actions button.myq_on { color: #ff8fa3; }
+.myq_play_progress {
+  display: flex; align-items: center; gap: 10px; margin-top: 10px;
+  font-size: 11px; color: rgba(255,255,255,0.7);
+}
+.myq_play_progress span { width: 38px; text-align: center; flex-shrink: 0; }
+#myqPlaySeek {
+  -webkit-appearance: none; appearance: none; flex: 1; height: 3px; border-radius: 2px;
+  background: rgba(255,255,255,0.3); outline: none; cursor: pointer;
+}
+#myqPlaySeek::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 6px rgba(0,0,0,0.4); cursor: pointer;
+}
+#myqPlaySeek::-moz-range-thumb {
+  width: 12px; height: 12px; border-radius: 50%; background: #fff; border: none;
+}
+.myq_play_ctrl {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 8px 8px;
+}
+.myq_play_ctrl button {
+  border: none; background: transparent; color: #fff; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.myq_play_ctrl button.myq_loop_on { color: #ffd76a; }
+.myq_play_ctrl .myq_play_big {
+  width: 66px; height: 66px; border-radius: 50%;
+  background: rgba(255,255,255,0.16);
+}
+.myq_play_ctrl svg { width: 26px; height: 26px; }
+.myq_play_ctrl .myq_play_big svg { width: 32px; height: 32px; }
+
+/* ============================================================
+   赚钱页（earn.html）—— 橙色头部 + 金币任务（参考酷我 App 赚钱页）
+   ============================================================ */
+body.myq_earn_body { background: #fff; }
+body.myq_earn_body #myq_header_wrap { display: none; }
+.myq_earn_top {
+  background: linear-gradient(180deg, #ff9a2e 0%, #ff6a00 55%, #ff5400 100%);
+  padding: 12px 14px 0;
+}
+.myq_earn_toolbar { display: flex; align-items: center; justify-content: space-between; }
+.myq_earn_chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,0.92); color: #e35b00;
+  font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 12px;
+}
+.myq_earn_chip i {
+  width: 14px; height: 14px; border-radius: 50%; background: #2ecc71; color: #fff;
+  font-size: 9px; font-style: normal; display: flex; align-items: center; justify-content: center;
+}
+.myq_earn_icons { display: flex; gap: 16px; color: #fff; font-size: 17px; }
+.myq_earn_title { font-size: 21px; font-weight: 800; color: #fff; margin-top: 10px; }
+.myq_earn_stats { display: flex; margin-top: 14px; padding-bottom: 14px; }
+.myq_earn_stat { flex: 1; min-width: 0; }
+.myq_earn_stat + .myq_earn_stat { border-left: 1px solid rgba(255,255,255,0.35); padding-left: 14px; }
+.myq_earn_stat .myq_e_lbl { font-size: 11px; color: rgba(255,255,255,0.9); }
+.myq_earn_stat .myq_e_val { font-size: 23px; font-weight: 800; color: #fff; margin-top: 4px; }
+.myq_earn_stat .myq_e_val small { font-size: 13px; font-weight: 600; margin-left: 2px; }
+
+/* 豪华 VIP 加速条 */
+.myq_earn_vip {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 0 14px; padding: 9px 12px; border-radius: 10px;
+  background: linear-gradient(90deg, rgba(255,228,160,0.96), rgba(255,198,100,0.96));
+}
+.myq_earn_vip .t { font-size: 12px; color: #8a4b00; font-weight: 600; }
+.myq_earn_vip .btn {
+  background: #fff; color: #e35b00; border: none; border-radius: 14px;
+  font-size: 12px; font-weight: 700; padding: 5px 14px; cursor: pointer;
+}
+
+/* 五个入口 */
+.myq_earn_entries {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+  padding: 16px 6px 20px;
+}
+.myq_earn_entry { text-align: center; color: #fff; font-size: 11px; position: relative; cursor: pointer; }
+.myq_earn_entry .ico {
+  width: 52px; height: 52px; margin: 0 auto 7px; border-radius: 50%; font-size: 25px;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 35% 28%, rgba(255,255,255,0.6), rgba(255,255,255,0.2));
+}
+.myq_earn_entry .badge {
+  position: absolute; top: -4px; left: 50%; transform: translateX(-58%);
+  background: #ff3b30; color: #fff; font-size: 9px; padding: 1px 5px; border-radius: 8px;
+  white-space: nowrap;
+}
+.myq_earn_entry .badge.myq_r { left: auto; right: 2px; transform: none; background: #fff; color: #ff5400; }
+
+/* 白色任务面板 */
+.myq_earn_sheet {
+  background: #fff; border-radius: 18px 18px 0 0;
+  margin-top: -2px; padding: 4px 14px 24px;
+}
+.myq_earn_tabs { display: flex; justify-content: center; gap: 40px; padding: 10px 0 6px; }
+.myq_earn_tabs a {
+  font-size: 16px; color: #999; font-weight: 600; padding-bottom: 7px; position: relative;
+}
+.myq_earn_tabs a.myq_active { color: #222; }
+.myq_earn_tabs a.myq_active::after {
+  content: ''; position: absolute; left: 50%; transform: translateX(-50%); bottom: 0;
+  width: 20px; height: 3px; border-radius: 2px; background: #ff6a00;
+}
+.myq_earn_card {
+  border: 1px solid #f3e2cf; border-radius: 12px; padding: 14px 12px;
+  box-shadow: 0 4px 14px rgba(255,120,20,0.06); margin-top: 8px;
+}
+.myq_earn_card_h { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.myq_earn_card_t { font-size: 15px; font-weight: 700; }
+.myq_earn_card_sub { font-size: 11px; color: #aaa; margin-top: 5px; }
+.myq_earn_adbtn {
+  border: 1px solid #ff8a3d; color: #ff6a00; background: #fff; border-radius: 16px;
+  padding: 5px 16px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.myq_earn_steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+.myq_earn_step { border-radius: 10px; background: #fff6e8; padding: 10px 4px; text-align: center; }
+.myq_earn_step .t { font-size: 12px; font-weight: 700; color: #8a4b00; }
+.myq_earn_step .s { font-size: 10px; color: #b58a5a; margin-top: 4px; }
+.myq_earn_step.myq_last { background: linear-gradient(160deg, #ffe3a3, #ffc75e); }
+.myq_earn_step.myq_last .t { font-size: 13px; color: #7a3b00; }
+.myq_earn_big { margin-top: 20px; }
+.myq_earn_big h4 { font-size: 15px; font-weight: 700; }
+.myq_earn_task { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.myq_earn_task .cover {
+  width: 56px; height: 56px; border-radius: 8px; flex-shrink: 0;
+  background: linear-gradient(135deg, #ff7a45, #ff3d3d);
+  display: flex; align-items: center; justify-content: center; font-size: 24px;
+}
+.myq_earn_task .info { flex: 1; min-width: 0; }
+.myq_earn_task .name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.myq_earn_task .coin { font-size: 11px; color: #ff6a00; font-weight: 700; margin-top: 4px; }
+.myq_earn_task .go {
+  border: none; background: linear-gradient(135deg, #ffb347, #ff6a00); color: #fff;
+  border-radius: 16px; padding: 6px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.myq_earn_treasure {
+  position: fixed; right: 12px; bottom: 152px; z-index: 94;
+  display: flex; align-items: center; gap: 6px;
+  background: linear-gradient(135deg, #ffb347, #ff6a00); color: #fff;
+  font-size: 11px; font-weight: 700; padding: 7px 12px 7px 8px; border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(255,106,0,0.35); cursor: pointer;
+}
+.myq_earn_treasure span { font-size: 20px; }

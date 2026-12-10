@@ -1,0 +1,140 @@
+<!--
+  姓名：马宇乾 | 学号：24001010607
+  时间：2026-12-10 | 大模型：Trae
+  功能：赚钱页 —— 还原酷我 App 赚钱页：橙色头部收益三栏、豪华VIP加速条、
+        五个金币入口、看广告领时长任务、大额金币任务、开宝箱浮层
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>赚钱 · 酷我音乐</title>
+<link rel="stylesheet" href="css/myq_style.css">
+</head>
+<body class="myq_earn_body">
+<div id="myq_header_wrap"></div>
+
+<!-- 橙色头部：收益三栏 -->
+<div class="myq_earn_top">
+  <div class="myq_earn_toolbar">
+    <span class="myq_earn_chip"><i>免</i>免费模式</span>
+    <div class="myq_earn_icons"><span>🔍</span><span>🎧</span><span>👕</span><span>☰</span></div>
+  </div>
+  <div class="myq_earn_title">赚钱</div>
+  <div class="myq_earn_stats">
+    <div class="myq_earn_stat">
+      <div class="myq_e_lbl">我的金币 ▶</div>
+      <div class="myq_e_val" id="myqEarnCoin">88</div>
+    </div>
+    <div class="myq_earn_stat">
+      <div class="myq_e_lbl">微信提现 ▶</div>
+      <div class="myq_e_val">≈ 0.01<small>元</small></div>
+    </div>
+    <div class="myq_earn_stat">
+      <div class="myq_e_lbl">免费听时长 ▶</div>
+      <div class="myq_e_val">00:00</div>
+    </div>
+  </div>
+
+  <!-- 豪华 VIP 加速条 -->
+  <div class="myq_earn_vip">
+    <span class="t">👑 豪华VIP金币获取速度可增加8%</span>
+    <button class="btn" onclick="location.href='vip.html'">2元开通</button>
+  </div>
+
+  <!-- 五个金币入口 -->
+  <div class="myq_earn_entries">
+    <div class="myq_earn_entry" data-tip="免费听歌"><div class="ico">🎧</div>免费听歌</div>
+    <div class="myq_earn_entry" data-tip="种树赚钱">
+      <span class="badge myq_r">0.5元</span><div class="ico">🌳</div>种树赚钱
+    </div>
+    <div class="myq_earn_entry" data-tip="看广告赚钱"><div class="ico">📺</div>看广告赚钱</div>
+    <div class="myq_earn_entry" data-tip="现金红包"><div class="ico">🧧</div>现金红包</div>
+    <div class="myq_earn_entry" data-tip="金币兑礼">
+      <span class="badge">大额时长</span><div class="ico">🎁</div>金币兑礼
+    </div>
+  </div>
+</div>
+
+<!-- 白色任务面板 -->
+<div class="myq_earn_sheet">
+  <div class="myq_earn_tabs" id="myqEarnTabs">
+    <a class="myq_active">赚金币</a>
+    <a>兑好礼</a>
+  </div>
+
+  <div class="myq_earn_card">
+    <div class="myq_earn_card_h">
+      <div>
+        <div class="myq_earn_card_t">看4条广告，畅听VIP歌曲</div>
+        <div class="myq_earn_card_sub">集满5000金币兑换 ⓘ</div>
+      </div>
+      <button class="myq_earn_adbtn" id="myqEarnAd">看广告</button>
+    </div>
+    <div class="myq_earn_steps">
+      <div class="myq_earn_step"><div class="t">+10分钟</div><div class="s">看1条</div></div>
+      <div class="myq_earn_step"><div class="t">+15分钟</div><div class="s">看2条</div></div>
+      <div class="myq_earn_step"><div class="t">+20分钟</div><div class="s">看3条</div></div>
+      <div class="myq_earn_step myq_last"><div class="t">💎 1天<br>豪华会员</div><div class="s">看4条</div></div>
+    </div>
+  </div>
+
+  <div class="myq_earn_big">
+    <h4>大额金币任务</h4>
+    <div class="myq_earn_task">
+      <div class="cover">📺</div>
+      <div class="info">
+        <div class="name">下载红果免费短剧试玩15秒</div>
+        <div class="coin">+10000金币</div>
+      </div>
+      <button class="go" data-tip="前往任务">去完成</button>
+    </div>
+    <div class="myq_earn_task">
+      <div class="cover" style="background:linear-gradient(135deg,#5cc7c2,#3ba39e)">🎮</div>
+      <div class="info">
+        <div class="name">玩小游戏通关领金币</div>
+        <div class="coin">+5000金币</div>
+      </div>
+      <button class="go" data-tip="前往任务">去完成</button>
+    </div>
+  </div>
+</div>
+
+<!-- 开宝箱浮层 -->
+<div class="myq_earn_treasure" onclick="myq_toast('开宝箱得金币：+200金币')"><span>🎁</span>开宝箱得金币</div>
+
+<div id="myq_footer_wrap"></div>
+
+<script src="js/myq_common.js"></script>
+<script>
+/* 作者：马宇乾 24001010607 | 建立时间：2026-12-10 | 使用模型：Trae
+   功能：赚钱页逻辑 —— 注入公共头尾与播放条、金币 tab 切换、看广告/入口/任务点击提示，
+        点击广告按钮累计金币数 */
+myq_init_common('earn');
+
+/* ---- 金币 tab 切换（赚金币 / 兑好礼） ---- */
+document.querySelectorAll('#myqEarnTabs a').forEach(function (myq_a) {
+  myq_a.addEventListener('click', function () {
+    document.querySelectorAll('#myqEarnTabs a').forEach(function (x) { x.classList.remove('myq_active'); });
+    myq_a.classList.add('myq_active');
+    if (myq_a.textContent === '兑好礼') myq_toast('好礼兑换区建设中');
+  });
+});
+
+/* ---- 看广告：金币 +100 并提示 ---- */
+document.getElementById('myqEarnAd').addEventListener('click', function () {
+  var myq_el = document.getElementById('myqEarnCoin');
+  myq_el.textContent = Number(myq_el.textContent) + 100;
+  myq_toast('广告观看完成，金币 +100');
+});
+
+/* ---- 入口与任务按钮（演示提示） ---- */
+document.querySelectorAll('.myq_earn_entry, .myq_earn_task .go').forEach(function (myq_b) {
+  myq_b.addEventListener('click', function () {
+    myq_toast(myq_b.getAttribute('data-tip') + '功能建设中');
+  });
+});
+</script>
+</body>
+</html>

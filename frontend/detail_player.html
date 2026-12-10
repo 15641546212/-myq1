@@ -1,0 +1,258 @@
+<!--
+  姓名：马宇乾 | 学号：24001010607
+  时间：2026-12-10 | 大模型：Trae
+  功能：全屏播放页 —— 还原酷我 App 播放界面：封面模糊铺底、歌曲信息、
+        收藏/下载等操作、可拖动进度条、暂停/上一首/下一首/循环播放
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>正在播放 · 酷我音乐</title>
+<link rel="stylesheet" href="css/myq_style.css">
+</head>
+<body class="myq_play_body">
+
+<div class="myq_play_bg" id="myqPlayBg"></div>
+<div class="myq_play_mask"></div>
+
+<!-- 顶栏：返回首页 / 分享 -->
+<header class="myq_play_top">
+  <a class="myq_play_icon" href="index.html" aria-label="返回首页" title="返回首页">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+  </a>
+  <span class="myq_play_top_t">正在播放</span>
+  <button class="myq_play_icon" id="myqPlayShare" title="分享">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L8 8m4-4l4 4"/><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>
+  </button>
+</header>
+
+<main class="myq_play_main">
+  <!-- 大封面 -->
+  <div class="myq_play_cover"><img id="myqPlayCover" src="images/cover_1.jpg" alt="专辑封面"></div>
+
+  <!-- 歌曲信息 -->
+  <h1 class="myq_play_title" id="myqPlayTitle">正在加载…</h1>
+  <div class="myq_play_artist_row">
+    <span id="myqPlayArtist">—</span>
+    <span class="myq_play_tag">音效</span>
+    <span class="myq_play_tag">高品</span>
+    <span class="myq_play_tag">伴唱</span>
+  </div>
+  <div class="myq_play_metawrap">
+    <div class="myq_play_meta">
+      <p>词 Lyrics：佚名</p>
+      <p>曲 Composed：佚名</p>
+    </div>
+    <span class="myq_play_pill">伴唱/上新</span>
+  </div>
+
+  <!-- 操作图标：收藏 / 下载 / 评论 / 伴唱 / 更多 -->
+  <div class="myq_play_actions">
+    <button id="myqPlayFav" title="收藏">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9c-1.4-3.3.3-6.5 3.6-6.5 2 0 3.3 1.1 4.4 2.6h2c1.1-1.5 2.4-2.6 4.4-2.6 3.3 0 5 3.2 3.6 6.5-2 4.6-9 9-9 9z"/></svg>
+      <span id="myqPlayFavTxt">收藏</span>
+    </button>
+    <button data-tip="下载">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg>
+      <span>下载</span>
+    </button>
+    <button data-tip="评论">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>
+      <span>999+</span>
+    </button>
+    <button data-tip="伴唱">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+      <span>伴唱</span>
+    </button>
+    <button data-tip="更多">
+      <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+      <span>更多</span>
+    </button>
+  </div>
+
+  <!-- 进度条 -->
+  <div class="myq_play_progress">
+    <span id="myqPlayCur">00:00</span>
+    <input type="range" id="myqPlaySeek" min="0" max="100" value="0" step="0.1" aria-label="播放进度">
+    <span id="myqPlayTotal">00:00</span>
+  </div>
+
+  <!-- 控制栏：循环 / 上一首 / 暂停播放 / 下一首 / 播放列表 -->
+  <div class="myq_play_ctrl">
+    <button id="myqPlayLoop" title="单曲循环">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+    </button>
+    <button id="myqPlayPrev" title="上一首">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2.2v14H6zM20 5v14L9.6 12z"/></svg>
+    </button>
+    <button id="myqPlayToggle" class="myq_play_big" title="播放/暂停">
+      <svg id="myqPlayToggleIcon" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.4" height="14" rx="1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1"/></svg>
+    </button>
+    <button id="myqPlayNext" title="下一首">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.8 5H18v14h-2.2zM4 5v14l10.4-7z"/></svg>
+    </button>
+    <button id="myqPlayList" title="播放列表">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h12M4 12h12M4 17h12"/><circle cx="19.4" cy="7" r="1.4" fill="currentColor" stroke="none"/><circle cx="19.4" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19.4" cy="17" r="1.4" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
+</main>
+
+<audio id="myqAudio" src="audio/myq_demo.wav" preload="metadata"></audio>
+
+<script src="js/myq_common.js"></script>
+<script>
+/* 作者：马宇乾 24001010607 | 建立时间：2026-12-10 | 使用模型：Trae
+   功能：播放页逻辑 —— 按 URL 的 id 拉取歌曲信息渲染封面/标题，
+        控制 audio 的播放暂停、拖动进度条 seek、上一首/下一首、单曲循环 */
+(function () {
+  var myq_audio = document.getElementById('myqAudio');
+  var myq_seek = document.getElementById('myqPlaySeek');
+  var myq_cur = document.getElementById('myqPlayCur');
+  var myq_total = document.getElementById('myqPlayTotal');
+  var myq_toggle = document.getElementById('myqPlayToggle');
+  var myq_toggle_icon = document.getElementById('myqPlayToggleIcon');
+  var myq_loop_btn = document.getElementById('myqPlayLoop');
+  var myq_song = null;        // 当前歌曲对象
+  var myq_ids = [];           // 全部歌曲 id，用于上一首/下一首
+  var myq_playing = false;
+
+  var MYQ_ICON_PAUSE = '<rect x="7" y="5" width="3.4" height="14" rx="1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1"/>';
+  var MYQ_ICON_PLAY = '<path d="M8 5v14l11-7z"/>';
+
+  /* 秒 -> mm:ss */
+  function myq_fmt(myq_sec) {
+    if (!isFinite(myq_sec) || myq_sec < 0) myq_sec = 0;
+    var myq_m = Math.floor(myq_sec / 60);
+    var myq_s = Math.floor(myq_sec % 60);
+    return String(myq_m).padStart(2, '0') + ':' + String(myq_s).padStart(2, '0');
+  }
+
+  /* 更新进度条填充与时间文案 */
+  function myq_paint_progress() {
+    var myq_d = myq_audio.duration || 0;
+    var myq_p = myq_d ? (myq_audio.currentTime / myq_d) * 100 : 0;
+    myq_seek.value = myq_p;
+    myq_seek.style.background = 'linear-gradient(to right, #fff ' + myq_p + '%, rgba(255,255,255,0.3) ' + myq_p + '%)';
+    myq_cur.textContent = myq_fmt(myq_audio.currentTime);
+    myq_total.textContent = myq_fmt(myq_d);
+  }
+
+  /* 同步播放按钮图标 */
+  function myq_paint_toggle() {
+    myq_play_state(myq_playing);
+    myq_toggle_icon.innerHTML = myq_playing ? MYQ_ICON_PAUSE : MYQ_ICON_PLAY;
+    myq_toggle.title = myq_playing ? '暂停' : '播放';
+  }
+  function myq_play_state(myq_v) { myq_playing = myq_v; }
+
+  /* 渲染歌曲信息并自动播放 */
+  function myq_render(myq_s) {
+    myq_song = myq_s;
+    document.getElementById('myqPlayTitle').textContent = myq_s.title;
+    document.getElementById('myqPlayArtist').textContent = myq_s.artist;
+    document.getElementById('myqPlayCover').src = 'images/' + myq_s.cover;
+    document.getElementById('myqPlayBg').style.backgroundImage = 'url(images/' + myq_s.cover + ')';
+    document.title = myq_s.title + ' - ' + myq_s.artist;
+    // 收藏态回显
+    var myq_faved = myq_is_fav(myq_s.id);
+    document.getElementById('myqPlayFav').classList.toggle('myq_on', myq_faved);
+    document.getElementById('myqPlayFavTxt').textContent = myq_faved ? '已收藏' : '收藏';
+    // 记住正在播放，供底部播放条显示
+    localStorage.setItem('myq_nowplaying', JSON.stringify({
+      id: myq_s.id, title: myq_s.title, artist: myq_s.artist, cover: myq_s.cover
+    }));
+    myq_audio.play().catch(function () {
+      // 浏览器禁止自动播放时保持暂停态，等待用户点击
+      myq_play_state(false); myq_paint_toggle();
+      localStorage.setItem('myq_is_playing', '0');
+    });
+  }
+
+  /* 加载歌曲：先取详情，再取全量 id 列表 */
+  function myq_load(myq_id) {
+    myq_fetch('/api/songs/detail?id=' + myq_id).then(function (res) {
+      if (res.code !== 0) { myq_toast('歌曲不存在'); return; }
+      myq_render(res.data);
+    });
+    myq_fetch('/api/songs/list?page=1&size=100').then(function (res) {
+      if (res.code === 0) myq_ids = res.data.list.map(function (myq_x) { return myq_x.id; });
+    });
+  }
+
+  /* 上一首 / 下一首：在全部歌曲里循环 */
+  function myq_step(myq_dir) {
+    if (!myq_ids.length || !myq_song) return;
+    var myq_i = myq_ids.indexOf(Number(myq_song.id));
+    var myq_next = myq_ids[(myq_i + myq_dir + myq_ids.length) % myq_ids.length];
+    location.href = 'detail_player.html?id=' + myq_next;
+  }
+
+  /* ---- 播放 / 暂停 ---- */
+  myq_toggle.addEventListener('click', function () {
+    if (myq_audio.paused) { myq_audio.play(); } else { myq_audio.pause(); }
+  });
+  myq_audio.addEventListener('play', function () {
+    myq_play_state(true); myq_paint_toggle();
+    localStorage.setItem('myq_is_playing', '1');
+  });
+  myq_audio.addEventListener('pause', function () {
+    myq_play_state(false); myq_paint_toggle();
+    localStorage.setItem('myq_is_playing', '0');
+  });
+
+  /* ---- 进度：拖动 seek + 播放中更新 ---- */
+  myq_seek.addEventListener('input', function () {
+    if (myq_audio.duration) {
+      myq_audio.currentTime = (Number(myq_seek.value) / 100) * myq_audio.duration;
+      myq_cur.textContent = myq_fmt(myq_audio.currentTime);
+    }
+  });
+  myq_audio.addEventListener('timeupdate', myq_paint_progress);
+  myq_audio.addEventListener('loadedmetadata', myq_paint_progress);
+
+  /* ---- 播放结束：循环则重播，否则下一首 ---- */
+  myq_audio.addEventListener('ended', function () {
+    if (myq_audio.loop) { myq_audio.currentTime = 0; myq_audio.play(); }
+    else { myq_step(1); }
+  });
+
+  /* ---- 单曲循环开关 ---- */
+  myq_loop_btn.addEventListener('click', function () {
+    myq_audio.loop = !myq_audio.loop;
+    myq_loop_btn.classList.toggle('myq_loop_on', myq_audio.loop);
+    myq_toast(myq_audio.loop ? '已开启单曲循环' : '已关闭单曲循环');
+  });
+
+  /* ---- 上一首 / 下一首 ---- */
+  document.getElementById('myqPlayPrev').addEventListener('click', function () { myq_step(-1); });
+  document.getElementById('myqPlayNext').addEventListener('click', function () { myq_step(1); });
+
+  /* ---- 收藏 ---- */
+  document.getElementById('myqPlayFav').addEventListener('click', function () {
+    if (!myq_song) return;
+    var myq_liked = myq_toggle_fav({ id: myq_song.id, title: myq_song.title, artist: myq_song.artist, cover: myq_song.cover });
+    this.classList.toggle('myq_on', myq_liked);
+    document.getElementById('myqPlayFavTxt').textContent = myq_liked ? '已收藏' : '收藏';
+    myq_toast(myq_liked ? '已收藏' : '已取消收藏');
+  });
+
+  /* ---- 其余操作按钮（演示提示） ---- */
+  document.querySelectorAll('.myq_play_actions button[data-tip]').forEach(function (myq_b) {
+    myq_b.addEventListener('click', function () { myq_toast(myq_b.getAttribute('data-tip') + '功能建设中'); });
+  });
+  document.getElementById('myqPlayShare').addEventListener('click', function () { myq_toast('分享链接已复制'); });
+  document.getElementById('myqPlayList').addEventListener('click', function () { myq_toast('播放列表建设中'); });
+
+  /* ---- 启动：读取 URL 中的 id ---- */
+  var myq_id = new URLSearchParams(location.search).get('id');
+  if (!myq_id) {
+    var myq_bak = JSON.parse(localStorage.getItem('myq_nowplaying') || 'null');
+    myq_id = myq_bak ? myq_bak.id : 1;
+  }
+  myq_load(myq_id);
+})();
+</script>
+</body>
+</html>

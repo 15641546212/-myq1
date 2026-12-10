@@ -73,22 +73,26 @@ function myq_render_header(myq_active) {
   // 用户区：登录后显示昵称+徽章，未登录显示登录入口
   var myq_uname = myq_user ? (myq_user.nickname || 'myq') : '';
   var myq_user_html = myq_user
-    ? '<span class="myq_app_uname">' + myq_uname + '</span><span class="myq_app_badge">新客41</span>'
+    ? '<span class="myq_app_uname">' + myq_uname + '</span>' +
+      '<span class="myq_app_badge myq_b_crown">👑 新客¥1</span>' +
+      '<span class="myq_app_badge myq_b_k">K1</span>'
     : '<a href="login.html" class="myq_app_uname" style="color:var(--myq-primary)">登录</a>';
   myq_wrap.innerHTML =
     '<header class="myq_header" id="myqHeader">' +
       '<div class="myq_app_tabs">' + myq_tab_html + '</div>' +
       '<div class="myq_app_bar">' +
         '<div class="myq_app_search" id="myqAppSearch">' +
-          '<span>🔍</span><span class="myq_s_kw">周深 生如歌</span><span class="myq_s_hot">连续飙升</span>' +
+          '<span>🔍</span><span class="myq_s_kw">你走以后我才敢说爱你…</span>' +
         '</div>' +
         '<span class="myq_app_mic" title="语音搜索">🎤</span>' +
         '<span class="myq_app_free" title="免广告">免</span>' +
-        '<div class="myq_app_user">' +
-          '<a href="profile.html"><div class="myq_app_avatar">' + (myq_user ? myq_uname.charAt(0) : '我') + '</div></a>' +
+      '</div>' +
+      '<div class="myq_app_userrow">' +
+        '<a href="profile.html" class="myq_app_user">' +
+          '<div class="myq_app_avatar">' + (myq_user ? myq_uname.charAt(0) : '我') + '</div>' +
           myq_user_html +
-        '</div>' +
-        '<a href="vip.html" class="myq_app_promo">年末回馈买1年送6个月</a>' +
+        '</a>' +
+        '<a href="vip.html" class="myq_app_promo">双12买一得五赠耳机 ›</a>' +
       '</div>' +
     '</header>';
   // 搜索框点击跳转搜索页
@@ -105,7 +109,7 @@ function myq_render_footer() {
   var myq_tabs = [
     { k: 'index.html', t: '首页', icon: '<span class="myq_tb_kbadge">K</span>' },
     { k: 'list.html', t: 'HiFi', icon: '🎧' },
-    { k: 'search.html', t: '赚钱', icon: '💰' },
+    { k: 'earn.html', t: '赚钱', icon: '💰' },
     { k: 'vip.html', t: '1元开会员', icon: '💎' },
     { k: 'profile.html', t: '我的', icon: '👤' },
   ];
@@ -160,6 +164,29 @@ function myq_song_card_html(myq_s) {
   '</div>';
 }
 
+/* ---------- 底部播放条按钮图标（播放中=暂停，暂停=播放） ---------- */
+function myq_play_btn_icon() {
+  if (localStorage.getItem('myq_is_playing') === '0') {
+    return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  }
+  return '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="7" y="5" width="3.4" height="14" rx="1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1"/></svg>';
+}
+
+/* 生成播放条右侧控制区 HTML */
+function myq_player_ctrl() {
+  return '<div class="myq_p_ctrl"><button id="myqPlayBtn" title="播放/暂停">' + myq_play_btn_icon() +
+    '</button><button class="myq_list_btn" title="播放列表">☰</button></div>';
+}
+
+/* 同步播放条播放/暂停视觉状态（封面旋转 + 按钮图标） */
+function myq_sync_play_ui() {
+  var myq_p = document.getElementById('myq_player');
+  if (!myq_p) return;
+  myq_p.classList.toggle('myq_p_playing', localStorage.getItem('myq_is_playing') !== '0');
+  var myq_btn = document.getElementById('myqPlayBtn');
+  if (myq_btn) myq_btn.innerHTML = myq_play_btn_icon();
+}
+
 /* ---------- 默认底部播放条（全站常驻，还原 App：封面旋转 + 标题 + 播放/列表按钮） ---------- */
 function myq_init_player() {
   if (document.getElementById('myq_player')) return;
@@ -174,8 +201,20 @@ function myq_init_player() {
   myq_p.innerHTML =
     '<img src="images/' + myq_cover + '" alt="">' +
     '<div class="myq_p_info"><div class="myq_p_title">' + myq_title + '</div><div class="myq_p_artist">' + myq_artist + '</div></div>' +
-    '<div class="myq_p_ctrl"><button id="myqPlayBtn">▶</button><button class="myq_list_btn" title="播放列表">☰</button></div>';
+    myq_player_ctrl();
   document.body.appendChild(myq_p);
+  myq_sync_play_ui();
+  // 点击按钮：切换播放/暂停图标；点击其余区域进入全屏播放页
+  myq_p.addEventListener('click', function (myq_e) {
+    if (myq_e.target.closest('#myqPlayBtn')) {
+      localStorage.setItem('myq_is_playing', localStorage.getItem('myq_is_playing') === '0' ? '1' : '0');
+      myq_sync_play_ui();
+      return;
+    }
+    if (myq_e.target.closest('button')) return;
+    var myq_np = JSON.parse(localStorage.getItem('myq_nowplaying') || 'null');
+    location.href = 'detail_player.html?id=' + (myq_np ? myq_np.id : 1);
+  });
 }
 
 /* ---------- 底部播放条（点击歌曲后显示） ---------- */
@@ -190,7 +229,8 @@ function myq_show_player(myq_s) {
   myq_p.innerHTML =
     '<img src="images/' + myq_s.cover + '" alt="">' +
     '<div class="myq_p_info"><div class="myq_p_title">' + myq_s.title + '</div><div class="myq_p_artist">' + myq_s.artist + '</div></div>' +
-    '<div class="myq_p_ctrl"><button id="myqPlayBtn">▶</button><button class="myq_list_btn" title="播放列表">☰</button></div>';
+    myq_player_ctrl();
+  myq_sync_play_ui();
   localStorage.setItem('myq_nowplaying', JSON.stringify(myq_s));
   myq_toast('正在播放：' + myq_s.title);
 }
