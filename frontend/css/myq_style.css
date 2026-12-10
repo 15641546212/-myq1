@@ -1,0 +1,39 @@
+/*
+  姓名：马宇乾 | 学号：24001010607
+  时间：2026-12-10 | 大模型：Trae
+  功能：frontend 全局样式骨架 —— 所有类名以 myq_ 开头
+*/
+.myq_body {
+  margin: 0;
+  font-family: "Microsoft YaHei", Arial, sans-serif;
+  background: #f5f6f8;
+  color: #222;
+}
+.myq_header {
+  padding: 16px;
+  background: #ff6a00;
+  color: #fff;
+}
+.myq_title {
+  margin: 0;
+  font-size: 20px;
+}
+.myq_main {
+  padding: 16px;
+}
+.myq_section_title {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+.myq_link_list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.myq_link_list li {
+  margin-bottom: 8px;
+}
+.myq_link {
+  color: #ff6a00;
+  text-decoration: none;
+}

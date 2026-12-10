@@ -3,3 +3,8 @@
 .gitee-token.local
 # Trae 分享功能自动生成的压缩包，不入库
 .trae-html-share-packages/
+# 数据库凭据不入库（含密码）
+backend/.env
+# 后端依赖
+backend/node_modules/
+
