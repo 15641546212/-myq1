@@ -1,0 +1,131 @@
+<!--
+  作者：马宇乾（学号 24001010607）
+  建立时间：2026-12-07 10:00
+  使用模型：Trae
+  功能名称及简介：酷我音乐三级项目 · 登录页 —— 正则表单校验、canvas 图形验证码、登录后 token 存本地保持登录态
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>酷我音乐 · 登录</title>
+<link rel="stylesheet" href="css/myq_style.css">
+</head>
+<body>
+<div id="myq_header_wrap"></div>
+<div class="myq_container">
+  <div class="myq_form_box">
+    <h2>🎵 登录酷我音乐</h2>
+    <p class="myq_sub">管理员账号 admin / admin123</p>
+    <div class="myq_form_item">
+      <label>用户名</label>
+      <input type="text" id="myqUsername" placeholder="3-16 位字母/数字/下划线" autocomplete="off">
+      <div class="myq_form_err" id="myqErrUser"></div>
+    </div>
+    <div class="myq_form_item">
+      <label>密码</label>
+      <input type="password" id="myqPassword" placeholder="至少 6 位">
+      <div class="myq_form_err" id="myqErrPwd"></div>
+    </div>
+    <div class="myq_form_item">
+      <label>图形验证码</label>
+      <div class="myq_captcha_row">
+        <input type="text" id="myqCaptcha" placeholder="点击图片刷新" maxlength="4" autocomplete="off">
+        <canvas class="myq_captcha_canvas" id="myqCaptchaCanvas" width="110" height="44"></canvas>
+      </div>
+      <div class="myq_form_err" id="myqErrCap"></div>
+    </div>
+    <button class="myq_btn myq_block" id="myqLoginBtn">登 录</button>
+    <p class="myq_form_tip">还没有账号？<a href="register.html">立即注册</a></p>
+  </div>
+</div>
+<div id="myq_footer_wrap"></div>
+
+<script src="js/myq_common.js"></script>
+<script>
+/* 作者：马宇乾 24001010607 | 建立时间：2026-12-07 | 使用模型：Trae
+   功能：登录逻辑 —— 生成 canvas 图形验证码、正则表单校验、调用登录接口并保存 token 到 localStorage 保持登录态 */
+
+myq_init_common('');
+
+/* ---- 生成图形验证码（canvas，高阶功能） ---- */
+var myq_captcha_code = '';
+function myq_draw_captcha() {
+  var cv = document.getElementById('myqCaptchaCanvas');
+  var ctx = cv.getContext('2d');
+  var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  myq_captcha_code = '';
+  ctx.fillStyle = '#eef0f3';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  for (var i = 0; i < 4; i++) {
+    var ch = chars[Math.floor(Math.random() * chars.length)];
+    myq_captcha_code += ch;
+    ctx.font = 'bold ' + (22 + Math.random() * 8) + 'px sans-serif';
+    ctx.fillStyle = 'hsl(' + Math.random() * 360 + ',70%,40%)';
+    ctx.save();
+    ctx.translate(18 + i * 24, 30);
+    ctx.rotate((Math.random() - 0.5) * 0.5);
+    ctx.fillText(ch, 0, 0);
+    ctx.restore();
+  }
+  // 干扰线
+  for (var j = 0; j < 4; j++) {
+    ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+    ctx.beginPath();
+    ctx.moveTo(Math.random() * cv.width, Math.random() * cv.height);
+    ctx.lineTo(Math.random() * cv.width, Math.random() * cv.height);
+    ctx.stroke();
+  }
+}
+myq_draw_captcha();
+document.getElementById('myqCaptchaCanvas').addEventListener('click', myq_draw_captcha);
+
+/* ---- 表单校验（正则） ---- */
+function myq_set_err(myq_id, myq_msg) {
+  var el = document.getElementById(myq_id);
+  el.textContent = myq_msg || '';
+}
+function myq_validate() {
+  var ok = true;
+  var user = document.getElementById('myqUsername').value.trim();
+  var pwd = document.getElementById('myqPassword').value;
+  var cap = document.getElementById('myqCaptcha').value.trim();
+  // 用户名：3-16 位字母数字下划线
+  if (!/^[A-Za-z0-9_]{3,16}$/.test(user)) { myq_set_err('myqErrUser', '用户名须为 3-16 位字母/数字/下划线'); ok = false; }
+  else myq_set_err('myqErrUser', '');
+  // 密码：≥6 位
+  if (pwd.length < 6) { myq_set_err('myqErrPwd', '密码至少 6 位'); ok = false; }
+  else myq_set_err('myqErrPwd', '');
+  // 验证码：不区分大小写
+  if (cap.toUpperCase() !== myq_captcha_code) { myq_set_err('myqErrCap', '验证码错误'); ok = false; myq_draw_captcha(); }
+  else myq_set_err('myqErrCap', '');
+  return ok;
+}
+
+document.getElementById('myqLoginBtn').addEventListener('click', function () {
+  if (!myq_validate()) return;
+  var btn = document.getElementById('myqLoginBtn');
+  btn.disabled = true; btn.textContent = '登录中…';
+  myq_fetch('/api/user/login', {
+    method: 'POST',
+    body: JSON.stringify({
+      username: document.getElementById('myqUsername').value.trim(),
+      password: document.getElementById('myqPassword').value,
+    }),
+  }).then(function (res) {
+    btn.disabled = false; btn.textContent = '登 录';
+    if (res.code === 0) {
+      localStorage.setItem('myq_token', res.data.token);
+      localStorage.setItem('myq_user', JSON.stringify(res.data.user));
+      myq_toast('登录成功');
+      setTimeout(function () { location.href = 'profile.html'; }, 600);
+    } else {
+      myq_toast(res.message);
+      myq_draw_captcha();
+    }
+  });
+});
+</script>
+</body>
+</html>

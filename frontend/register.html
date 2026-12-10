@@ -1,0 +1,90 @@
+<!--
+  作者：马宇乾（学号 24001010607）
+  建立时间：2026-12-07 10:00
+  使用模型：Trae
+  功能名称及简介：酷我音乐三级项目 · 注册页 —— 正则表单校验、确认密码、调用注册接口（后端密码加盐加密存储）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>酷我音乐 · 注册</title>
+<link rel="stylesheet" href="css/myq_style.css">
+</head>
+<body>
+<div id="myq_header_wrap"></div>
+<div class="myq_container">
+  <div class="myq_form_box">
+    <h2>🎵 注册新账号</h2>
+    <p class="myq_sub">密码将加盐加密存储，安全可靠</p>
+    <div class="myq_form_item">
+      <label>用户名</label>
+      <input type="text" id="myqUsername" placeholder="3-16 位字母/数字/下划线" autocomplete="off">
+      <div class="myq_form_err" id="myqErrUser"></div>
+    </div>
+    <div class="myq_form_item">
+      <label>昵称</label>
+      <input type="text" id="myqNickname" placeholder="给自己起个昵称" autocomplete="off">
+    </div>
+    <div class="myq_form_item">
+      <label>邮箱</label>
+      <input type="text" id="myqEmail" placeholder="选填" autocomplete="off">
+    </div>
+    <div class="myq_form_item">
+      <label>密码</label>
+      <input type="password" id="myqPassword" placeholder="至少 6 位">
+      <div class="myq_form_err" id="myqErrPwd"></div>
+    </div>
+    <div class="myq_form_item">
+      <label>确认密码</label>
+      <input type="password" id="myqPassword2" placeholder="再次输入密码">
+      <div class="myq_form_err" id="myqErrPwd2"></div>
+    </div>
+    <button class="myq_btn myq_block" id="myqRegBtn">注 册</button>
+    <p class="myq_form_tip">已有账号？<a href="login.html">去登录</a></p>
+  </div>
+</div>
+<div id="myq_footer_wrap"></div>
+
+<script src="js/myq_common.js"></script>
+<script>
+/* 作者：马宇乾 24001010607 | 建立时间：2026-12-07 | 使用模型：Trae
+   功能：注册逻辑 —— 正则校验用户名/邮箱/密码，确认密码一致，调用注册接口 */
+
+myq_init_common('');
+function myq_set_err(myq_id, m) { document.getElementById(myq_id).textContent = m || ''; }
+function myq_validate() {
+  var ok = true;
+  var user = document.getElementById('myqUsername').value.trim();
+  var pwd = document.getElementById('myqPassword').value;
+  var pwd2 = document.getElementById('myqPassword2').value;
+  var email = document.getElementById('myqEmail').value.trim();
+  if (!/^[A-Za-z0-9_]{3,16}$/.test(user)) { myq_set_err('myqErrUser', '用户名须为 3-16 位字母/数字/下划线'); ok = false; } else myq_set_err('myqErrUser', '');
+  if (pwd.length < 6) { myq_set_err('myqErrPwd', '密码至少 6 位'); ok = false; } else myq_set_err('myqErrPwd', '');
+  if (pwd !== pwd2) { myq_set_err('myqErrPwd2', '两次密码不一致'); ok = false; } else myq_set_err('myqErrPwd2', '');
+  if (email && !/^[\w.+-]+@[\w-]+\.[\w.-]+$/.test(email)) { myq_set_err('myqErrUser', ''); document.getElementById('myqEmail').style.borderColor = '#f44336'; ok = false; }
+  else document.getElementById('myqEmail').style.borderColor = '';
+  return ok;
+}
+document.getElementById('myqRegBtn').addEventListener('click', function () {
+  if (!myq_validate()) return;
+  var btn = document.getElementById('myqRegBtn');
+  btn.disabled = true; btn.textContent = '注册中…';
+  myq_fetch('/api/user/register', {
+    method: 'POST',
+    body: JSON.stringify({
+      username: document.getElementById('myqUsername').value.trim(),
+      nickname: document.getElementById('myqNickname').value.trim(),
+      email: document.getElementById('myqEmail').value.trim(),
+      password: document.getElementById('myqPassword').value,
+    }),
+  }).then(function (res) {
+    btn.disabled = false; btn.textContent = '注 册';
+    if (res.code === 0) { myq_toast('注册成功，请登录'); setTimeout(function () { location.href = 'login.html'; }, 800); }
+    else myq_toast(res.message);
+  });
+});
+</script>
+</body>
+</html>

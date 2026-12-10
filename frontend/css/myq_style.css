@@ -1,39 +1,520 @@
-/*
-  姓名：马宇乾 | 学号：24001010607
-  时间：2026-12-10 | 大模型：Trae
-  功能：frontend 全局样式骨架 —— 所有类名以 myq_ 开头
-*/
-.myq_body {
-  margin: 0;
-  font-family: "Microsoft YaHei", Arial, sans-serif;
-  background: #f5f6f8;
-  color: #222;
+/* ============================================================
+   作者：马宇乾 24001010607
+   建立时间：2026-12-07
+   酷我音乐三级项目 · 公共样式
+   主题：浅色移动端 App（白底 + 橙色 #ff6a00 主色），居中窄屏模拟手机界面
+   还原参考：酷我音乐 App 首页
+   ============================================================ */
+:root {
+  --myq-bg: #f0f1f3;        /* 页面外两侧灰底 */
+  --myq-app: #ffffff;       /* App 内容白底 */
+  --myq-card: #ffffff;
+  --myq-card-hover: #f6f6f8;
+  --myq-card-2: #f7f7f9;
+  --myq-border: #ececef;
+  --myq-text: #1a1a1a;
+  --myq-text-2: #8a8a8a;
+  --myq-text-3: #b5b5b5;
+  --myq-primary: #ff6a00;
+  --myq-primary-2: #ff8a3d;
+  --myq-success: #09bb07;
+  --myq-danger: #f44336;
+  --myq-radius: 12px;
 }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--myq-bg); }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--myq-app);
+  color: var(--myq-text);
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  padding-bottom: 118px; /* 底部播放条(56) + Tab栏(56) 占位 */
+  box-shadow: 0 0 30px rgba(0,0,0,0.06);
+  overflow-x: hidden;
+}
+body.myq_wide { max-width: 1100px; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+ul { list-style: none; }
+
+/* ============================================================
+   App 顶部栏（参考图：tab 行 + 搜索行 + 用户区）
+   ============================================================ */
 .myq_header {
-  padding: 16px;
-  background: #ff6a00;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--myq-app);
+  transition: box-shadow 0.3s ease;
+}
+.myq_header.myq_scrolled { box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+
+/* 顶栏第一行：频道 tab */
+.myq_app_tabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 16px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.myq_app_tabs::-webkit-scrollbar { display: none; }
+.myq_app_tabs a {
+  font-size: 15px;
+  color: var(--myq-text-2);
+  white-space: nowrap;
+  position: relative;
+  padding: 4px 0;
+  font-weight: 500;
+}
+.myq_app_tabs a.myq_active {
+  color: var(--myq-text);
+  font-size: 18px;
+  font-weight: 700;
+}
+.myq_app_tabs a.myq_active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--myq-primary);
+}
+
+/* 顶栏第二行：搜索 + 用户 */
+.myq_app_bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 12px;
+}
+.myq_app_search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--myq-card-2);
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: var(--myq-text-3);
+  cursor: pointer;
+}
+.myq_app_search .myq_s_kw { color: var(--myq-text-2); }
+.myq_app_search .myq_s_hot { color: var(--myq-primary); margin-left: auto; font-size: 11px; }
+.myq_app_mic {
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: var(--myq-text-2);
+}
+.myq_app_free {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--myq-success);
   color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
 }
-.myq_title {
-  margin: 0;
-  font-size: 20px;
+.myq_app_user {
+  display: flex; align-items: center; gap: 5px;
+  margin-left: 4px;
 }
-.myq_main {
-  padding: 16px;
+.myq_app_avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--myq-primary), var(--myq-primary-2));
+  color: #fff; font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
 }
-.myq_section_title {
-  font-size: 16px;
-  margin: 0 0 12px;
+.myq_app_uname { font-size: 12px; font-weight: 600; }
+.myq_app_badge {
+  background: #3b82f6; color: #fff;
+  font-size: 9px; padding: 1px 5px; border-radius: 8px;
 }
-.myq_link_list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.myq_app_promo {
+  font-size: 11px; color: var(--myq-primary); font-weight: 600;
+  margin-left: 8px; white-space: nowrap;
 }
-.myq_link_list li {
-  margin-bottom: 8px;
+
+/* ============================================================
+   通用组件
+   ============================================================ */
+.myq_container { padding: 0 14px; position: relative; z-index: 1; }
+body.myq_wide .myq_container { padding: 0 20px; }
+.myq_page_title { font-size: 20px; font-weight: 700; margin: 16px 0 14px; display: flex; align-items: center; gap: 8px; }
+.myq_section_title { font-size: 16px; font-weight: 700; margin: 20px 2px 12px; display: flex; align-items: center; justify-content: space-between; }
+.myq_section_title a { font-size: 12px; color: var(--myq-text-2); font-weight: 400; }
+
+.myq_btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 18px; border-radius: 20px; border: none; cursor: pointer;
+  background: var(--myq-primary); color: #fff; font-size: 13px; font-weight: 600;
+  transition: all 0.2s ease;
 }
-.myq_link {
-  color: #ff6a00;
-  text-decoration: none;
+.myq_btn:hover { background: var(--myq-primary-2); transform: translateY(-1px); }
+.myq_btn.myq_ghost { background: transparent; border: 1px solid var(--myq-border); color: var(--myq-text-2); }
+.myq_btn.myq_ghost:hover { border-color: var(--myq-primary); color: var(--myq-primary); }
+.myq_btn.myq_block { width: 100%; }
+.myq_btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* canvas 粒子背景（首页，浅下调低透明度） */
+.myq_particle_canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.35; }
+
+/* 返回顶部 */
+.myq_back_top {
+  position: fixed; right: 16px; bottom: 130px; width: 38px; height: 38px;
+  border-radius: 50%; border: none; background: var(--myq-primary); color: #fff;
+  font-size: 16px; cursor: pointer; z-index: 90; opacity: 0; visibility: hidden;
+  transition: opacity 0.3s ease; box-shadow: 0 4px 12px rgba(255,106,0,0.4);
+}
+.myq_back_top.myq_show { opacity: 1; visibility: visible; }
+
+/* toast */
+.myq_toast {
+  position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,0.82); color: #fff; padding: 9px 18px; border-radius: 20px;
+  font-size: 13px; z-index: 1000; opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+}
+.myq_toast.myq_show { opacity: 1; }
+.myq_empty { text-align: center; padding: 40px 20px; color: var(--myq-text-2); font-size: 14px; }
+
+/* ============================================================
+   首页 · 快捷入口三卡片（参考图第一行）
+   ============================================================ */
+.myq_quick_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.85fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.myq_card_daily {
+  grid-row: span 1;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  color: #fff;
+  padding: 10px;
+  min-height: 118px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.myq_card_daily::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 62%;
+  background: linear-gradient(to top, rgba(0,0,0,0.78), transparent); z-index: 1;
+}
+.myq_card_daily .myq_q_date {
+  display: inline-block; background: rgba(0,0,0,0.35); border-radius: 6px;
+  padding: 2px 7px; font-size: 11px; font-weight: 700; position: relative; z-index: 2; align-self: flex-start;
+}
+.myq_card_daily .myq_q_title { font-size: 16px; font-weight: 700; margin-top: 6px; position: relative; z-index: 2; }
+.myq_card_daily .myq_q_sub { font-size: 10px; opacity: 0.9; margin-top: 4px; position: relative; z-index: 2; }
+.myq_card_daily img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  border-radius: 0; object-fit: cover; opacity: 0.95; z-index: 0;
+}
+.myq_card_guess {
+  border-radius: 12px; overflow: hidden; position: relative; cursor: pointer;
+  min-height: 118px; background: #000;
+}
+.myq_card_guess img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.myq_card_guess .myq_q_mask {
+  position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent 60%);
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 8px;
+}
+.myq_card_guess .myq_q_title { color: #fff; font-size: 15px; font-weight: 700; }
+.myq_card_guess .myq_q_sub { color: rgba(255,255,255,0.8); font-size: 10px; margin-top: 2px; }
+.myq_card_stack { display: grid; grid-template-rows: 1fr 1fr; gap: 8px; }
+.myq_card_stack .myq_q_small {
+  border-radius: 12px; padding: 8px; color: #fff; font-weight: 700;
+  font-size: 13px; display: flex; flex-direction: column; justify-content: center;
+  align-items: flex-start; cursor: pointer; position: relative; overflow: hidden;
+}
+.myq_card_stack .myq_q_small .myq_q_icon { font-size: 20px; margin-bottom: 2px; }
+.myq_q_collect { background: linear-gradient(135deg, #ff6a00, #ff8a3d); }
+.myq_q_new { background: linear-gradient(135deg, #ffb347, #ff6a00); }
+
+/* ============================================================
+   首页 · 推荐歌曲列表行（参考图：圆形封面 + 歌名 + 歌手 + 爱心）
+   ============================================================ */
+.myq_section_title .myq_more { font-size: 12px; color: var(--myq-text-2); font-weight: 400; }
+.myq_song_list_v { display: flex; flex-direction: column; }
+.myq_song_row_v {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 2px; cursor: pointer;
+  border-bottom: 1px solid var(--myq-border);
+}
+.myq_song_row_v:last-child { border-bottom: none; }
+.myq_song_row_v .myq_r_cover {
+  width: 48px; height: 48px; border-radius: 8px; flex-shrink: 0;
+  object-fit: cover; background: var(--myq-card-2);
+}
+.myq_song_row_v .myq_r_info { flex: 1; min-width: 0; }
+.myq_song_row_v .myq_r_title { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.myq_song_row_v .myq_r_sub { font-size: 11px; color: var(--myq-text-2); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.myq_song_row_v .myq_r_tag { color: var(--myq-primary); }
+.myq_song_row_v .myq_r_fav {
+  width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: var(--myq-text-3); cursor: pointer; flex-shrink: 0;
+}
+.myq_song_row_v .myq_r_fav.myq_liked { color: var(--myq-primary); }
+
+/* 首页 · 广告横幅（参考图：赚金币 + 免广告 + 广告图） */
+.myq_ad_banner {
+  display: flex; align-items: center; gap: 10px;
+  background: linear-gradient(90deg, #fff3e8, #fff7ed);
+  border: 1px solid #ffe0c2;
+  border-radius: 10px; padding: 10px 12px; margin: 10px 0;
+}
+.myq_ad_banner .myq_ad_coin { color: var(--myq-primary); font-weight: 700; font-size: 13px; }
+.myq_ad_banner .myq_ad_vip {
+  margin-left: auto; background: var(--myq-primary); color: #fff;
+  font-size: 10px; padding: 3px 8px; border-radius: 10px; white-space: nowrap;
+}
+.myq_ad_banner .myq_ad_img {
+  width: 52px; height: 36px; border-radius: 6px; object-fit: cover;
+  background: #ffd9bf; display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+
+/* ============================================================
+   通用：轮播、分类宫格、歌曲卡片网格（列表页等复用）
+   ============================================================ */
+.myq_banner { border-radius: var(--myq-radius); overflow: hidden; margin: 12px 0; }
+.myq_banner .swiper-slide { position: relative; height: 140px; }
+.myq_banner .swiper-slide img { width: 100%; height: 100%; object-fit: cover; }
+.myq_banner .swiper-slide .myq_banner_text {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px;
+  background: linear-gradient(to top, rgba(0,0,0,0.65), transparent);
+}
+.myq_banner .myq_banner_text h3 { font-size: 17px; color: #fff; }
+.myq_banner .myq_banner_text p { font-size: 12px; color: rgba(255,255,255,0.85); margin-top: 2px; }
+.myq_banner .swiper-pagination-bullet-active { background: var(--myq-primary); }
+
+.myq_cat_grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.myq_cat_item {
+  background: var(--myq-card); border: 1px solid var(--myq-border); border-radius: 10px;
+  padding: 12px 4px; text-align: center; cursor: pointer; transition: all 0.2s ease;
+}
+.myq_cat_item:hover { background: var(--myq-card-hover); border-color: var(--myq-primary); transform: translateY(-2px); }
+.myq_cat_item .myq_cat_icon { font-size: 24px; }
+.myq_cat_item .myq_cat_name { font-size: 12px; margin-top: 5px; color: var(--myq-text-2); }
+.myq_cat_item.myq_active { border-color: var(--myq-primary); background: rgba(255,106,0,0.08); }
+.myq_cat_item.myq_active .myq_cat_name { color: var(--myq-primary); }
+
+.myq_song_grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.myq_song_card {
+  background: var(--myq-card); border: 1px solid var(--myq-border); border-radius: 10px;
+  overflow: hidden; cursor: pointer; transition: all 0.2s ease;
+}
+.myq_song_card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+.myq_song_cover { position: relative; width: 100%; aspect-ratio: 1/1; overflow: hidden; }
+.myq_song_cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.myq_song_card:hover .myq_song_cover img { transform: scale(1.06); }
+.myq_song_play {
+  position: absolute; right: 8px; bottom: 8px; width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(255,106,0,0.92); color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; opacity: 0; transform: translateY(4px); transition: all 0.25s ease;
+}
+.myq_song_card:hover .myq_song_play { opacity: 1; transform: translateY(0); }
+.myq_song_info { padding: 8px 10px; }
+.myq_song_info .myq_song_title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.myq_song_info .myq_song_artist { font-size: 11px; color: var(--myq-text-2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 列表页：带序号的歌曲行 */
+.myq_song_list { background: var(--myq-card); border-radius: var(--myq-radius); overflow: hidden; border: 1px solid var(--myq-border); }
+.myq_song_row {
+  display: grid; grid-template-columns: 32px 50px 1fr auto; align-items: center;
+  gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--myq-border); cursor: pointer;
+}
+.myq_song_row:last-child { border-bottom: none; }
+.myq_song_row:hover { background: var(--myq-card-hover); }
+.myq_song_row img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
+.myq_song_row .myq_idx { color: var(--myq-text-3); font-size: 14px; text-align: center; font-weight: 600; }
+.myq_song_row .myq_t { font-size: 14px; font-weight: 500; }
+.myq_song_row .myq_t .myq_sub { font-size: 11px; color: var(--myq-text-2); margin-top: 2px; font-weight: 400; }
+.myq_song_row .myq_dur { color: var(--myq-text-3); font-size: 12px; text-align: right; }
+.myq_song_row .myq_ops { text-align: right; }
+
+.myq_pager { display: flex; justify-content: center; gap: 6px; margin-top: 18px; flex-wrap: wrap; }
+.myq_pager button {
+  min-width: 32px; height: 32px; padding: 0 10px; border-radius: 8px;
+  border: 1px solid var(--myq-border); background: var(--myq-card); color: var(--myq-text-2);
+  cursor: pointer; font-size: 12px; transition: all 0.2s ease;
+}
+.myq_pager button:hover { border-color: var(--myq-primary); color: var(--myq-primary); }
+.myq_pager button.myq_active { background: var(--myq-primary); border-color: var(--myq-primary); color: #fff; }
+.myq_pager button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ============================================================
+   表单（登录/注册）
+   ============================================================ */
+.myq_form_box { max-width: 420px; margin: 24px auto; background: var(--myq-card); border: 1px solid var(--myq-border); border-radius: 16px; padding: 28px 24px; }
+.myq_form_box h2 { text-align: center; margin-bottom: 6px; font-size: 22px; }
+.myq_form_box .myq_sub { text-align: center; color: var(--myq-text-2); font-size: 13px; margin-bottom: 20px; }
+.myq_form_item { margin-bottom: 16px; }
+.myq_form_item label { display: block; font-size: 13px; color: var(--myq-text-2); margin-bottom: 6px; }
+.myq_form_item input, .myq_form_item select, .myq_form_item textarea {
+  width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--myq-border);
+  background: var(--myq-card-2); font-size: 14px; color: var(--myq-text); outline: none; transition: border-color 0.2s ease;
+}
+.myq_form_item input:focus, .myq_form_item select:focus { border-color: var(--myq-primary); background: #fff; }
+.myq_form_item input.myq_invalid { border-color: var(--myq-danger); }
+.myq_form_err { font-size: 12px; color: var(--myq-danger); margin-top: 5px; min-height: 16px; }
+.myq_captcha_row { display: flex; gap: 10px; align-items: stretch; }
+.myq_captcha_row input { flex: 1; }
+.myq_captcha_canvas { height: 44px; border-radius: 10px; cursor: pointer; border: 1px solid var(--myq-border); background: var(--myq-card-2); }
+.myq_form_tip { text-align: center; font-size: 13px; color: var(--myq-text-2); margin-top: 16px; }
+.myq_form_tip a { color: var(--myq-primary); }
+
+/* ============================================================
+   详情页
+   ============================================================ */
+.myq_detail_head { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 20px; align-items: center; }
+.myq_detail_cover { width: 160px; height: 160px; border-radius: 14px; object-fit: cover; box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+.myq_detail_meta { flex: 1; min-width: 200px; }
+.myq_detail_meta h1 { font-size: 22px; margin-bottom: 8px; }
+.myq_detail_meta p { color: var(--myq-text-2); font-size: 13px; margin-bottom: 5px; }
+.myq_lyrics { background: var(--myq-card-2); border: 1px solid var(--myq-border); border-radius: var(--myq-radius); padding: 18px; line-height: 2; font-size: 14px; white-space: pre-wrap; color: var(--myq-text-2); text-align: center; }
+
+/* ============================================================
+   个人中心
+   ============================================================ */
+.myq_profile_head { display: flex; align-items: center; gap: 14px; background: var(--myq-card); border: 1px solid var(--myq-border); border-radius: var(--myq-radius); padding: 16px; margin-bottom: 16px; }
+.myq_avatar { width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, var(--myq-primary), var(--myq-primary-2)); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: #fff; flex-shrink: 0; }
+.myq_ai_box { background: linear-gradient(135deg, rgba(255,106,0,0.10), rgba(126,87,194,0.10)); border: 1px solid var(--myq-border); border-radius: var(--myq-radius); padding: 16px; margin-bottom: 16px; }
+.myq_ai_box h3 { font-size: 15px; margin-bottom: 10px; }
+.myq_ai_result { display: grid; gap: 8px; margin-top: 10px; }
+.myq_ai_item { display: flex; align-items: center; gap: 10px; background: var(--myq-card); border-radius: 10px; padding: 8px 12px; border: 1px solid var(--myq-border); animation: myq_fadeUp 0.4s ease both; }
+.myq_ai_item img { width: 38px; height: 38px; border-radius: 6px; object-fit: cover; }
+.myq_ai_item .myq_ai_t { font-size: 13px; font-weight: 600; }
+.myq_ai_item .myq_ai_a { font-size: 11px; color: var(--myq-text-2); margin-top: 2px; }
+
+/* ============================================================
+   后台管理（宽屏）
+   ============================================================ */
+.myq_admin_tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.myq_admin_tabs button { padding: 7px 16px; border-radius: 18px; border: 1px solid var(--myq-border); background: var(--myq-card); color: var(--myq-text-2); cursor: pointer; font-size: 13px; transition: all 0.2s ease; }
+.myq_admin_tabs button.myq_active { background: var(--myq-primary); border-color: var(--myq-primary); color: #fff; }
+.myq_stat_cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.myq_stat_card { background: var(--myq-card); border: 1px solid var(--myq-border); border-radius: var(--myq-radius); padding: 16px; }
+.myq_stat_card .myq_stat_num { font-size: 26px; font-weight: 700; color: var(--myq-primary); }
+.myq_stat_card .myq_stat_label { font-size: 12px; color: var(--myq-text-2); margin-top: 4px; }
+.myq_chart_box { background: var(--myq-card); border: 1px solid var(--myq-border); border-radius: var(--myq-radius); padding: 14px; margin-bottom: 16px; height: 320px; }
+.myq_table_wrap { overflow-x: auto; }
+.myq_table { width: 100%; border-collapse: collapse; background: var(--myq-card); border-radius: var(--myq-radius); overflow: hidden; border: 1px solid var(--myq-border); }
+.myq_table th, .myq_table td { padding: 10px 12px; text-align: left; font-size: 13px; border-bottom: 1px solid var(--myq-border); }
+.myq_table th { background: var(--myq-card-2); color: var(--myq-text-2); font-weight: 600; white-space: nowrap; }
+.myq_table tr:last-child td { border-bottom: none; }
+.myq_table tr:hover { background: var(--myq-card-hover); }
+.myq_table .myq_op_btn { padding: 4px 10px; border-radius: 6px; border: none; cursor: pointer; font-size: 12px; margin-right: 4px; }
+.myq_table .myq_edit { background: rgba(33,150,243,0.12); color: #1976d2; }
+.myq_table .myq_del { background: rgba(244,67,54,0.12); color: #d32f2f; }
+.myq_modal_mask { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 500; display: none; align-items: center; justify-content: center; padding: 16px; }
+.myq_modal_mask.myq_show { display: flex; }
+.myq_modal { background: var(--myq-card); border: 1px solid var(--myq-border); border-radius: 14px; padding: 22px; width: 100%; max-width: 420px; box-shadow: 0 12px 40px rgba(0,0,0,0.2); }
+.myq_modal h3 { margin-bottom: 14px; font-size: 17px; }
+.myq_modal_actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+
+/* ============================================================
+   底部播放条（固定在 Tab 栏上方）
+   ============================================================ */
+.myq_player {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 56px;
+  width: 100%; max-width: 480px;
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--myq-border);
+  padding: 7px 14px; z-index: 95;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+}
+body.myq_wide .myq_player { max-width: 1100px; }
+.myq_player img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; animation: myq_spin 8s linear infinite; }
+.myq_player .myq_p_info { flex: 1; min-width: 0; }
+.myq_player .myq_p_info .myq_p_title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.myq_player .myq_p_info .myq_p_artist { font-size: 11px; color: var(--myq-text-2); }
+.myq_player .myq_p_ctrl { display: flex; gap: 6px; align-items: center; }
+.myq_player .myq_p_ctrl button { width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--myq-primary); color: #fff; cursor: pointer; font-size: 13px; }
+.myq_player .myq_p_ctrl .myq_list_btn { background: transparent; color: var(--myq-text-2); font-size: 16px; width: 30px; height: 30px; }
+.myq_tabbar .myq_tb_kbadge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%; background: #ffcc00; color: #000;
+  font-size: 13px; font-weight: 800; line-height: 1;
+}
+.myq_tabbar a.myq_active .myq_tb_kbadge { background: var(--myq-primary); color: #fff; }
+
+/* ============================================================
+   底部 Tab 栏（参考图：首页/HiFi/赚钱/会员/我的）
+   ============================================================ */
+.myq_tabbar {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 0;
+  width: 100%; max-width: 480px;
+  display: flex; background: var(--myq-app);
+  border-top: 1px solid var(--myq-border); z-index: 96;
+  padding: 6px 0 8px;
+}
+body.myq_wide .myq_tabbar { max-width: 1100px; }
+.myq_tabbar a {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 10px; color: var(--myq-text-2); padding: 4px 0;
+}
+.myq_tabbar a .myq_tb_icon { font-size: 20px; line-height: 1; }
+.myq_tabbar a .myq_tb_k { font-weight: 600; }
+.myq_tabbar a.myq_active { color: var(--myq-primary); }
+.myq_tabbar a.myq_active .myq_tb_icon { transform: scale(1.12); }
+
+/* 底部小字信息（替代原页脚，放在内容末尾） */
+.myq_foot_info { text-align: center; padding: 18px 16px 6px; color: var(--myq-text-3); font-size: 11px; line-height: 1.8; }
+.myq_foot_info a { color: var(--myq-primary); }
+
+/* ============================================================
+   动画
+   ============================================================ */
+@keyframes myq_fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes myq_spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+/* 搜索页搜索栏 */
+.myq_search_bar { display: flex; gap: 10px; margin-bottom: 16px; }
+.myq_search_bar input {
+  flex: 1; padding: 10px 14px; border-radius: 20px; border: 1px solid var(--myq-border);
+  background: var(--myq-card-2); font-size: 14px; color: var(--myq-text); outline: none;
+}
+.myq_search_bar input:focus { border-color: var(--myq-primary); background: #fff; }
+
+/* 首页 · 发现宝藏歌单（3 列卡片：封面 + 播放量 + 两行标题） */
+.myq_playlist_grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.myq_playlist_card { cursor: pointer; }
+.myq_playlist_card .myq_pl_cover {
+  position: relative; width: 100%; aspect-ratio: 1/1; border-radius: 8px; overflow: hidden;
+}
+.myq_playlist_card .myq_pl_cover img { width: 100%; height: 100%; object-fit: cover; }
+.myq_playlist_card .myq_pl_count {
+  position: absolute; left: 6px; bottom: 6px; color: #fff; font-size: 10px; font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.7); display: flex; align-items: center; gap: 2px;
+}
+.myq_playlist_card .myq_pl_title {
+  font-size: 12px; font-weight: 500; margin-top: 6px; line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* 首页 · 热门听吧（3 个色块入口） */
+.myq_tinba_grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.myq_tinba_card {
+  border-radius: 10px; padding: 24px 10px; color: #fff; font-weight: 700;
+  font-size: 14px; text-align: center; cursor: pointer;
+}
+.myq_tinba_guess { background: linear-gradient(135deg, #5cc7c2, #3ba39e); }
+.myq_tinba_classic { background: linear-gradient(135deg, #7ec850, #4e9e2e); }
+.myq_tinba_pop { background: linear-gradient(135deg, #5b8def, #3b6fd4); }
+
+/* 响应式：小屏填满 */
+@media (max-width: 480px) {
+  body { box-shadow: none; }
 }
