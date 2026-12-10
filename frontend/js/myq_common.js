@@ -88,7 +88,7 @@ function myq_render_header(myq_active) {
           '<a href="profile.html"><div class="myq_app_avatar">' + (myq_user ? myq_uname.charAt(0) : '我') + '</div></a>' +
           myq_user_html +
         '</div>' +
-        '<span class="myq_app_promo">年末回馈买1年送6个月</span>' +
+        '<a href="vip.html" class="myq_app_promo">年末回馈买1年送6个月</a>' +
       '</div>' +
     '</header>';
   // 搜索框点击跳转搜索页
@@ -106,7 +106,7 @@ function myq_render_footer() {
     { k: 'index.html', t: '首页', icon: '<span class="myq_tb_kbadge">K</span>' },
     { k: 'list.html', t: 'HiFi', icon: '🎧' },
     { k: 'search.html', t: '赚钱', icon: '💰' },
-    { k: 'about.html', t: '1元开会员', icon: '💎' },
+    { k: 'vip.html', t: '1元开会员', icon: '💎' },
     { k: 'profile.html', t: '我的', icon: '👤' },
   ];
   var myq_tb = myq_tabs.map(function (t) {

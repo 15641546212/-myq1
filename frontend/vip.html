@@ -1,0 +1,115 @@
+<!--
+  姓名：马宇乾 | 学号：24001010607
+  时间：2026-12-10 | 大模型：Trae
+  功能：1元开会员页 —— 还原酷我 App 会员页：顶部活动 tab、双12主视觉、
+        会员信息卡（¥1开通 + 四项权益）、买1年送6个月 / 送耳机 / 年卡买1得9 促销卡片
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1元开会员 · 酷我音乐</title>
+<link rel="stylesheet" href="css/myq_style.css">
+</head>
+<body class="myq_vip_body">
+
+<!-- 顶部栏（本页隐藏默认栏，使用活动 tab） -->
+<div id="myq_header_wrap"></div>
+
+<!-- 营销活动 tab（参考图：精选 / 买1年送6个月 / 双12狂欢 / 买1得9） -->
+<div class="myq_vip_tabs" id="myqVipTabs">
+  <a href="javascript:;" class="myq_active">精选</a>
+  <a href="javascript:;">买1年送6个月</a>
+  <a href="javascript:;">双12狂欢</a>
+  <a href="javascript:;">买1得9</a>
+</div>
+
+<!-- 双12主视觉 -->
+<section class="myq_vip_hero">
+  <h2>双12狂欢买1得5<br>开卡立得百元好物</h2>
+  <img class="myq_vip_hero_img" src="images/vip_hero.jpg" alt="双12狂欢开卡礼">
+  <p class="myq_vip_hero_tip">双12狂欢买1得5，开卡得耳机等百元好物 <em>&gt;&gt;&gt;</em></p>
+</section>
+
+<!-- 会员信息卡：¥1 开通 + 四项权益 -->
+<div class="myq_vip_panel">
+  <div class="myq_vip_user">
+    <div class="myq_vip_avatar" id="myqVipAvatar">牧</div>
+    <div>
+      <div class="myq_vip_uname"><span id="myqVipName">牧羊犬</span><span class="myq_vip_vbadge">💎 4</span></div>
+      <div class="myq_vip_usub">开通会员畅听海量音乐</div>
+    </div>
+    <button class="myq_vip_buy" id="myqVipBuy">¥1开通</button>
+  </div>
+  <div class="myq_vip_rights">
+    <div class="myq_vip_right"><i>🎧</i>高音质</div>
+    <div class="myq_vip_right"><i>📀</i>数专免费听</div>
+    <div class="myq_vip_right"><i>🎨</i>会员装扮</div>
+    <div class="myq_vip_right"><i>💰</i>躺赚金币</div>
+  </div>
+</div>
+
+<!-- 促销卡片区 -->
+<div class="myq_vip_promos">
+  <div class="myq_vip_promo_big">
+    <div class="myq_vip_promo_txt">
+      <div class="myq_vip_promo_tag">2026年末感恩回馈</div>
+      <div class="myq_vip_promo_big_t">买1年送6个月</div>
+    </div>
+    <img src="images/vip_card1.jpg" alt="买1年送6个月">
+  </div>
+  <div class="myq_vip_promo_col">
+    <div class="myq_vip_promo_white" onclick="myq_toast('开年卡送耳机活动进行中')">
+      <div class="t">开年卡 送耳机</div>
+      <div class="s">¥89蓝牙耳机0元拿</div>
+      <img src="images/vip_card2.jpg" alt="开年卡送耳机">
+    </div>
+    <div class="myq_vip_promo_red" onclick="myq_toast('年卡买1得9活动进行中')">
+      <div class="t">好价放心买 免单抽不停</div>
+      <div class="b">年卡买1得9</div>
+      <img src="images/vip_card3.jpg" alt="年卡买1得9">
+    </div>
+  </div>
+</div>
+<div class="myq_vip_foot">本活动为课程演示数据 · <a href="about.html" style="color:inherit;text-decoration:underline">关于本项目</a></div>
+
+<!-- 底部 Tab 栏（由公共脚本注入，含「返回首页」） -->
+<div id="myq_footer_wrap"></div>
+
+<script src="js/myq_common.js"></script>
+<script>
+/* 作者：马宇乾 24001010607 | 建立时间：2026-12-10 | 使用模型：Trae
+   功能：会员页逻辑 —— 注入公共头尾与播放条、登录态回显昵称、¥1 开通交互、活动 tab 切换提示 */
+myq_init_common('vip');
+
+/* ---- 登录态回显：已登录显示用户昵称首字 ---- */
+(function () {
+  var myq_user = JSON.parse(localStorage.getItem('myq_user') || 'null');
+  if (!myq_user) return;
+  var myq_name = myq_user.nickname || myq_user.username || '牧羊犬';
+  document.getElementById('myqVipName').textContent = myq_name;
+  document.getElementById('myqVipAvatar').textContent = myq_name.charAt(0);
+})();
+
+/* ---- ¥1 开通：未登录跳登录页，已登录提示开通成功 ---- */
+document.getElementById('myqVipBuy').addEventListener('click', function () {
+  if (!localStorage.getItem('myq_token')) {
+    myq_toast('请先登录');
+    setTimeout(function () { location.href = 'login.html'; }, 800);
+    return;
+  }
+  myq_toast('¥1 开通成功，会员权益已生效');
+});
+
+/* ---- 顶部活动 tab 切换（演示：仅切换选中态并提示） ---- */
+document.querySelectorAll('#myqVipTabs a').forEach(function (myq_a) {
+  myq_a.addEventListener('click', function () {
+    document.querySelectorAll('#myqVipTabs a').forEach(function (x) { x.classList.remove('myq_active'); });
+    myq_a.classList.add('myq_active');
+    if (myq_a.textContent !== '精选') myq_toast(myq_a.textContent + '活动页建设中');
+  });
+});
+</script>
+</body>
+</html>

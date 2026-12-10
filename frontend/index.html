@@ -26,10 +26,10 @@
       <span class="myq_q_date" id="myqDateTag">03 Dec</span>
       <div class="myq_q_title">每日推荐</div>
       <div class="myq_q_sub">陈瑞、aespa、东 ▷</div>
-      <img src="images/cover_1.jpg" alt="每日推荐">
+      <img src="images/cover_daily.jpg" alt="每日推荐">
     </div>
     <div class="myq_card_guess" onclick="location.href='list.html'">
-      <img src="images/cover_2.jpg" alt="猜你喜欢">
+      <img src="images/cover_guess.jpg" alt="猜你喜欢">
       <div class="myq_q_mask">
         <div class="myq_q_title">猜你喜欢</div>
         <div class="myq_q_sub">Whiplash · aespa</div>
@@ -37,10 +37,10 @@
     </div>
     <div class="myq_card_stack">
       <div class="myq_q_small myq_q_collect" onclick="location.href='list.html'">
-        <span class="myq_q_icon">❤️</span>百万收藏
+        <span class="myq_q_icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M12 21s-7.5-4.7-9.5-9C1 8.6 2.7 5 6.2 5c2 0 3.4 1.1 4.3 2.4h3c.9-1.3 2.3-2.4 4.3-2.4 3.5 0 5.2 3.6 3.7 7-2 4.3-9.5 9-9.5 9z" opacity=".95"/></svg></span>百万收藏
       </div>
       <div class="myq_q_small myq_q_new" onclick="location.href='list.html'">
-        <span class="myq_q_icon">🎵</span>新歌推荐
+        <span class="myq_q_icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M9 18a3 3 0 1 1-2-2.8V6l11-2.2v10.2a3 3 0 1 1-2-2.8V6.4L9 8v10z" opacity=".95"/></svg></span>新歌推荐
       </div>
     </div>
   </div>
@@ -171,9 +171,9 @@ myq_render_recommend();
 /* ---- 发现宝藏歌单（3 列卡片，静态数据还原参考图） ---- */
 function myq_render_playlists() {
   var myq_data = [
-    { cover: 'cover_3.jpg', title: '经典老歌 | 侧耳细听的旧日故事', count: '65.0万' },
-    { cover: 'cover_4.jpg', title: '伤感DJ | 去酒吧蹦迪安抚失恋的痛', count: '170.7万' },
-    { cover: 'cover_5.jpg', title: '草原情歌 | 我和草原有个约定', count: '10.0万' },
+    { cover: 'cover_pl_1.jpg', title: '经典老歌 | 侧耳细听的旧日故事', count: '65.0万' },
+    { cover: 'cover_pl_2.jpg', title: '伤感DJ | 去酒吧蹦迪安抚失恋的痛', count: '170.7万' },
+    { cover: 'cover_pl_3.jpg', title: '草原情歌 | 我和草原有个约定', count: '10.0万' },
   ];
   var html = myq_data.map(function (p) {
     return '<div class="myq_playlist_card" onclick="location.href=\'list.html\'">' +

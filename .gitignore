@@ -8,3 +8,6 @@ backend/.env
 # 后端依赖
 backend/node_modules/
 
+
+# 冗余依赖目录
+db/node_modules/

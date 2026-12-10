@@ -236,7 +236,7 @@ body.myq_wide .myq_container { padding: 0 20px; }
   font-size: 13px; display: flex; flex-direction: column; justify-content: center;
   align-items: flex-start; cursor: pointer; position: relative; overflow: hidden;
 }
-.myq_card_stack .myq_q_small .myq_q_icon { font-size: 20px; margin-bottom: 2px; }
+.myq_card_stack .myq_q_small .myq_q_icon { font-size: 20px; margin-bottom: 2px; display: flex; }
 .myq_q_collect { background: linear-gradient(135deg, #ff6a00, #ff8a3d); }
 .myq_q_new { background: linear-gradient(135deg, #ffb347, #ff6a00); }
 
@@ -518,3 +518,125 @@ body.myq_wide .myq_tabbar { max-width: 1100px; }
 @media (max-width: 480px) {
   body { box-shadow: none; }
 }
+
+/* ============================================================
+   1元开会员页（vip.html）—— 深紫渐变 + 双12促销卡片（参考酷我 App 会员页）
+   ============================================================ */
+body.myq_vip_body {
+  background: linear-gradient(180deg, #3d1478 0%, #2a0f52 32%, #1a0b2e 70%, #150a26 100%);
+  background-attachment: fixed;
+  color: #fff;
+}
+body.myq_vip_body #myq_header_wrap { display: none; }
+body.myq_vip_body .myq_back_top { background: #8a5cf6; box-shadow: 0 4px 12px rgba(138,92,246,0.45); }
+
+/* 顶部营销 tab（参考图：精选 / 买1年送6个月 / 双12狂欢 / 买1得9） */
+.myq_vip_tabs {
+  display: flex; align-items: center; gap: 20px;
+  padding: 14px 16px 4px; overflow-x: auto; scrollbar-width: none;
+}
+.myq_vip_tabs::-webkit-scrollbar { display: none; }
+.myq_vip_tabs a { color: rgba(255,255,255,0.72); font-size: 15px; white-space: nowrap; }
+.myq_vip_tabs a.myq_active { color: #fff; font-size: 17px; font-weight: 800; }
+
+/* 主视觉：双12活动大图 + 白色大标题 */
+.myq_vip_hero { text-align: center; }
+.myq_vip_hero h2 {
+  font-size: 26px; line-height: 1.32; font-weight: 800; color: #fff;
+  letter-spacing: 0.5px; padding: 14px 16px 6px;
+  text-shadow: 0 2px 12px rgba(120,60,255,0.55);
+}
+.myq_vip_hero_img {
+  width: 100%; height: 228px; object-fit: cover; object-position: center 45%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 82%, transparent 100%);
+}
+.myq_vip_hero_tip {
+  display: flex; justify-content: center; align-items: center; gap: 4px;
+  background: rgba(12,5,26,0.62); color: #fff; font-size: 12px;
+  padding: 9px 12px; margin-top: -6px;
+}
+.myq_vip_hero_tip em { font-style: normal; color: #ffce6b; font-weight: 700; }
+
+/* 会员信息卡：头像 + 昵称 + ¥1开通 + 4 项权益 */
+.myq_vip_panel {
+  margin: 10px 12px 0; padding: 14px 12px 12px;
+  background: linear-gradient(160deg, #2b1745, #201130);
+  border: 1px solid rgba(255,255,255,0.06); border-radius: 14px;
+}
+.myq_vip_user { display: flex; align-items: center; gap: 10px; }
+.myq_vip_avatar {
+  width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, #8a5cf6, #4a2a86);
+  border: 1px solid rgba(255,255,255,0.28);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 700;
+}
+.myq_vip_uname { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; }
+.myq_vip_vbadge {
+  background: linear-gradient(135deg, #ffe29a, #f0b429); color: #5a3a00;
+  font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 4px;
+}
+.myq_vip_usub { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+.myq_vip_buy {
+  margin-left: auto; border: none; cursor: pointer;
+  background: linear-gradient(135deg, #ffd76a, #f2b53c); color: #6b3d00;
+  font-size: 14px; font-weight: 800; padding: 9px 22px; border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(242,181,60,0.35);
+}
+.myq_vip_buy:active { transform: scale(0.97); }
+.myq_vip_rights {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 6px; margin-top: 16px; text-align: center;
+}
+.myq_vip_right { font-size: 11px; color: rgba(255,255,255,0.85); }
+.myq_vip_right i {
+  width: 44px; height: 44px; margin: 0 auto 6px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 19px; font-style: normal;
+  background: radial-gradient(circle at 35% 28%, rgba(255,214,120,0.30), rgba(255,214,120,0.06));
+  border: 1px solid rgba(255,203,94,0.55);
+}
+
+/* 促销卡片：左大卡「买1年送6个月」+ 右列「送耳机」「买1得9」 */
+.myq_vip_promos {
+  display: grid; grid-template-columns: 1.06fr 1fr; gap: 8px;
+  padding: 10px 12px 6px;
+}
+.myq_vip_promo_big {
+  position: relative; overflow: hidden; min-height: 198px;
+  border-radius: 12px; background: linear-gradient(180deg, #d9ecff, #7db9f5);
+}
+.myq_vip_promo_big::after {
+  content: ''; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.66) 26%, rgba(255,255,255,0) 52%);
+}
+.myq_vip_promo_big img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 42%;
+}
+.myq_vip_promo_big .myq_vip_promo_txt {
+  position: relative; z-index: 1; padding: 10px 10px 0; color: #0b3a6b;
+}
+.myq_vip_promo_txt .myq_vip_promo_tag { font-size: 11px; font-weight: 700; }
+.myq_vip_promo_txt .myq_vip_promo_big_t { font-size: 17px; font-weight: 800; line-height: 1.25; margin-top: 2px; }
+.myq_vip_promo_col { display: grid; grid-template-rows: 1fr 1fr; gap: 8px; }
+.myq_vip_promo_white, .myq_vip_promo_red {
+  position: relative; overflow: hidden; border-radius: 12px;
+  min-height: 92px; padding: 10px; cursor: pointer;
+}
+.myq_vip_promo_white { background: #fff; color: #1a1a1a; }
+.myq_vip_promo_white img {
+  position: absolute; right: 2px; bottom: 0; width: 82px; height: 82px;
+  object-fit: cover; border-radius: 8px;
+}
+.myq_vip_promo_white .t { font-size: 13px; font-weight: 800; position: relative; z-index: 1; }
+.myq_vip_promo_white .s { font-size: 10px; color: #8a5a00; margin-top: 3px; position: relative; z-index: 1; }
+.myq_vip_promo_red { background: linear-gradient(135deg, #e6262b, #8e0d12); color: #fff; }
+.myq_vip_promo_red img {
+  position: absolute; right: -8px; bottom: -10px; width: 96px; height: 96px;
+  object-fit: cover; opacity: 0.85;
+}
+.myq_vip_promo_red .t { font-size: 10px; color: rgba(255,255,255,0.85); position: relative; z-index: 1; }
+.myq_vip_promo_red .b { font-size: 15px; font-weight: 800; color: #ffd76a; margin-top: 4px; position: relative; z-index: 1; line-height: 1.25; }
+.myq_vip_foot { text-align: center; font-size: 10px; color: rgba(255,255,255,0.35); padding: 10px 0 4px; }

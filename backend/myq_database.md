@@ -305,3 +305,12 @@ INSERT INTO myq_user (myq_id, myq_username, myq_password_hash, myq_salt, myq_nic
 
 -- 插入测试用户 id=8 sunba (密码123456)
 INSERT INTO myq_user (myq_id, myq_username, myq_password_hash, myq_salt, myq_nickname, myq_email, myq_role, myq_created_at) VALUES (8, 'sunba', '4b683c8639b55f4b11c9609ebf09053b7a862dce5073173f181e2a9d4fda160b', 'myq_salt_2e267637', '孙八', 'sunba@kuwo.com', 'user', '2026-12-10 00:00:00');
+
+## 2026-12-10 14:27:11 首页歌曲封面区分（避免封面重复）
+
+```sql
+UPDATE myq_song SET myq_cover = 'cover_7.jpg' WHERE myq_id = 7;
+UPDATE myq_song SET myq_cover = 'cover_8.jpg' WHERE myq_id = 8;
+UPDATE myq_song SET myq_cover = 'cover_9.jpg' WHERE myq_id = 9;
+UPDATE myq_song SET myq_cover = 'cover_10.jpg' WHERE myq_id = 10;
+```
