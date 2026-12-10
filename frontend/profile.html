@@ -2,62 +2,116 @@
   作者：马宇乾（学号 24001010607）
   建立时间：2026-12-07 10:00
   使用模型：Trae
-  功能名称及简介：酷我音乐三级项目 · 个人中心 —— 登录态保持、用户信息、本地收藏列表、AI 音乐推荐（LLM 调用）、退出登录
+  功能名称及简介：酷我音乐三级项目 · 个人中心（我的）—— 还原酷我 App 我的页：用户卡（金币/会员中心/买1年送6个月）、
+        收藏/最近/本地/听书/已购入口、自建歌单与收藏歌单、音乐档案、好歌推荐，保留登录态、收藏列表、AI 推荐与退出登录
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>酷我音乐 · 个人中心</title>
+<title>酷我音乐 · 我的</title>
 <link rel="stylesheet" href="css/myq_style.css">
 </head>
-<body>
+<body class="myq_me_body">
 <div id="myq_header_wrap"></div>
-<div class="myq_container">
-  <!-- 未登录提示 -->
-  <div id="myqNoLogin" style="display:none" class="myq_form_box text-align:center">
-    <h2>请先登录</h2>
-    <p class="myq_sub">登录后可查看个人中心与 AI 推荐</p>
-    <a href="login.html" class="myq_btn myq_block" style="text-decoration:none">去登录</a>
+
+<!-- 顶部工具栏：免费模式 + 功能图标（参考图） -->
+<div class="myq_earn_toolbar myq_me_toolbar">
+  <span class="myq_earn_chip"><i>免</i>免费模式</span>
+  <div class="myq_earn_icons"><span>🔍</span><span>🎧</span><span>👕</span><span>☰</span></div>
+</div>
+
+<!-- 未登录提示 -->
+<div id="myqNoLogin" class="myq_form_box" style="display:none;text-align:center;margin:20px 14px">
+  <h2>请先登录</h2>
+  <p class="myq_sub">登录后可查看个人中心与 AI 推荐</p>
+  <a href="login.html" class="myq_btn myq_block" style="text-decoration:none">去登录</a>
+</div>
+
+<div id="myqProfileMain" style="display:none">
+  <!-- 用户卡 -->
+  <div class="myq_me_card">
+    <div class="myq_me_user">
+      <div class="myq_me_avatar" id="myqAvatar">牧</div>
+      <div class="myq_me_uname">
+        <span id="myqNickname">牧羊犬</span>
+        <span class="myq_me_badge myq_gold">👑 新客¥1</span>
+        <span class="myq_me_badge myq_blue">K1</span>
+      </div>
+    </div>
+    <a href="earn.html" class="myq_me_coin">
+      <b>0</b><span>🪙</span><i>我的金币 ›</i>
+    </a>
+
+    <div class="myq_me_vip">
+      <div>
+        <div class="myq_me_vip_t">会员中心 ↗</div>
+        <div class="myq_me_vip_s">¥1 开通豪华会员畅享千万好歌</div>
+      </div>
+      <button class="myq_me_vipbtn" onclick="location.href='vip.html'">¥1开通</button>
+    </div>
+
+    <a href="vip.html" class="myq_me_banner">买1年送6个月 年末回馈立得18个月 <span>›</span></a>
   </div>
 
-  <div id="myqProfileMain" style="display:none">
-    <!-- 用户信息 -->
-    <div class="myq_profile_head">
-      <div class="myq_avatar" id="myqAvatar">U</div>
-      <div>
-        <h2 id="myqNickname">—</h2>
-        <p style="color:var(--myq-text-2);font-size:13px" id="myqUserMeta">—</p>
-      </div>
-      <div style="margin-left:auto"><button class="myq_btn myq_ghost" id="myqLogoutBtn">退出登录</button></div>
-    </div>
+  <!-- 五个功能入口 -->
+  <div class="myq_me_icons">
+    <div class="myq_me_icon" data-tip="收藏"><i>❤️</i>收藏</div>
+    <div class="myq_me_icon" data-tip="最近"><i>🕘</i>最近<em>2</em></div>
+    <div class="myq_me_icon" data-tip="本地"><i>⬇️</i>本地</div>
+    <div class="myq_me_icon" data-tip="听书"><i>📖</i>听书</div>
+    <div class="myq_me_icon" data-tip="已购"><i>🛍️</i>已购</div>
+  </div>
 
-    <!-- AI 音乐推荐（LLM 调用） -->
-    <div class="myq_ai_box">
-      <h3 style="margin-bottom:8px">🤖 AI 音乐推荐 <span style="font-size:12px;color:var(--myq-text-2)">（大模型能力调用）</span></h3>
-      <p style="font-size:13px;color:var(--myq-text-2);margin-bottom:12px">选择你现在的心情，AI 为你推荐合适的歌曲</p>
-      <div class="myq_admin_tabs" id="myqMoodTabs" style="margin-bottom:10px">
-        <button class="myq_active" data-mood="开心">😄 开心</button>
-        <button data-mood="难过">😢 难过</button>
-        <button data-mood="安静">😌 安静</button>
-        <button data-mood="燃">🔥 燃</button>
-      </div>
-      <button class="myq_btn" id="myqAIBtn">✨ 生成推荐</button>
-      <div class="myq_ai_result" id="myqAIResult"></div>
-    </div>
+  <!-- 歌单 tab -->
+  <div class="myq_me_tabs">
+    <a class="myq_active" data-tab="mine">自建歌单</a>
+    <a data-tab="fav">收藏歌单</a>
+    <span class="myq_me_tools"><span>✎</span><span>＋</span><span>›</span></span>
+  </div>
 
-    <!-- 我的收藏（本地存储） -->
-    <h3 class="myq_section_title">我的收藏 <span id="myqFavCount" style="font-size:13px;color:var(--myq-text-2);font-weight:400"></span></h3>
+  <div class="myq_me_box" id="myqMineBox">
+    <div class="myq_me_row" onclick="myq_toast('新建歌单功能建设中')"><span class="myq_me_plus">＋</span>新建歌单</div>
+    <div class="myq_me_row" onclick="myq_toast('导入歌单功能建设中')"><span class="myq_me_plus">⟳</span>导入歌单</div>
+  </div>
+
+  <div class="myq_me_box" id="myqFavBox" style="display:none">
+    <h3 class="myq_section_title">我的收藏 <span id="myqFavCount" style="font-size:12px;color:var(--myq-text-2);font-weight:400"></span></h3>
     <div class="myq_song_grid" id="myqFavList"></div>
   </div>
+
+  <!-- 音乐档案 -->
+  <div class="myq_me_archive" onclick="myq_toast('音乐档案建设中')">音乐档案 <span>查收你的音乐记忆 ›</span></div>
+
+  <!-- 好歌推荐 -->
+  <h3 class="myq_section_title">好歌推荐</h3>
+  <div class="myq_song_grid" id="myqRecoList"></div>
+
+  <!-- AI 音乐推荐（大模型能力调用） -->
+  <div class="myq_ai_box">
+    <h3 style="margin-bottom:8px">🤖 AI 音乐推荐 <span style="font-size:12px;color:var(--myq-text-2)">（大模型能力调用）</span></h3>
+    <p style="font-size:13px;color:var(--myq-text-2);margin-bottom:12px">选择你现在的心情，AI 为你推荐合适的歌曲</p>
+    <div class="myq_admin_tabs" id="myqMoodTabs" style="margin-bottom:10px">
+      <button class="myq_active" data-mood="开心">😄 开心</button>
+      <button data-mood="难过">😢 难过</button>
+      <button data-mood="安静">😌 安静</button>
+      <button data-mood="燃">🔥 燃</button>
+    </div>
+    <button class="myq_btn" id="myqAIBtn">✨ 生成推荐</button>
+    <div class="myq_ai_result" id="myqAIResult"></div>
+  </div>
+
+  <div class="myq_me_logout"><button id="myqLogoutBtn">退出登录</button><a href="admin.html" id="myqAdminLink" style="display:none">⚙ 后台管理</a></div>
 </div>
+
 <div id="myq_footer_wrap"></div>
 
 <script src="js/myq_common.js"></script>
 <script>
 /* 作者：马宇乾 24001010607 | 建立时间：2026-12-07 | 使用模型：Trae
-   功能：个人中心逻辑 —— 登录态校验、渲染用户信息、本地收藏列表、调用 /api/llm/recommend 生成 AI 推荐 */
+   功能：我的页逻辑 —— 登录态校验、渲染用户信息与徽章、歌单 tab 切换、
+        本地收藏列表、好歌推荐、调用 /api/llm/recommend 生成 AI 推荐 */
 
 myq_init_common('profile');
 var myq_token = localStorage.getItem('myq_token');
@@ -70,20 +124,13 @@ if (!myq_token) {
     if (res.code === 0 && res.data) {
       var u = res.data;
       document.getElementById('myqNickname').textContent = u.nickname;
-      document.getElementById('myqUserMeta').textContent = '@' + u.username + (u.email ? ' · ' + u.email : '') + (u.role === 'admin' ? ' · 管理员' : '');
       document.getElementById('myqAvatar').textContent = (u.nickname || 'U').charAt(0).toUpperCase();
       localStorage.setItem('myq_user', JSON.stringify(u));
-      // 管理员显示后台入口
-      if (u.role === 'admin') {
-        var myq_a = document.createElement('a');
-        myq_a.href = 'admin.html'; myq_a.className = 'myq_btn';
-        myq_a.style.cssText = 'margin-left:10px;text-decoration:none';
-        myq_a.textContent = '⚙ 后台管理';
-        document.querySelector('.myq_profile_head').appendChild(myq_a);
-      }
+      if (u.role === 'admin') document.getElementById('myqAdminLink').style.display = 'inline-block';
     }
   });
   myq_render_favs();
+  myq_render_reco();
 }
 
 /* ---- 渲染本地收藏 ---- */
@@ -94,6 +141,30 @@ function myq_render_favs() {
     ? list.map(myq_song_card_html).join('')
     : '<div class="myq_empty" style="grid-column:1/-1">还没有收藏，去列表页收藏喜欢的歌曲吧～</div>';
 }
+
+/* ---- 好歌推荐：取列表前 3 首 ---- */
+function myq_render_reco() {
+  myq_fetch('/api/songs/list?page=1&size=3').then(function (res) {
+    if (res.code !== 0) return;
+    document.getElementById('myqRecoList').innerHTML = res.data.list.map(myq_song_card_html).join('');
+  });
+}
+
+/* ---- 歌单 tab 切换（自建歌单 / 收藏歌单） ---- */
+document.querySelectorAll('.myq_me_tabs a').forEach(function (myq_a) {
+  myq_a.addEventListener('click', function () {
+    document.querySelectorAll('.myq_me_tabs a').forEach(function (x) { x.classList.remove('myq_active'); });
+    myq_a.classList.add('myq_active');
+    var myq_fav = myq_a.getAttribute('data-tab') === 'fav';
+    document.getElementById('myqMineBox').style.display = myq_fav ? 'none' : 'block';
+    document.getElementById('myqFavBox').style.display = myq_fav ? 'block' : 'none';
+  });
+});
+
+/* ---- 功能入口提示 ---- */
+document.querySelectorAll('.myq_me_icon').forEach(function (myq_i) {
+  myq_i.addEventListener('click', function () { myq_toast(myq_i.getAttribute('data-tip') + '功能建设中'); });
+});
 
 /* ---- 退出登录 ---- */
 document.getElementById('myqLogoutBtn').addEventListener('click', function () {
@@ -126,7 +197,6 @@ document.getElementById('myqAIBtn').addEventListener('click', function () {
         box.innerHTML = '<div style="color:var(--myq-text-2);font-size:13px">暂无推荐，换个心情试试～</div>'; return;
       }
       var recs = res.data.recommendations;
-      // 兼容字符串数组或对象数组
       box.innerHTML = recs.map(function (r, i) {
         var t = typeof r === 'string' ? r : (r.title + ' - ' + r.artist);
         var cover = (typeof r === 'object' && r.cover) ? r.cover : 'cover_' + ((i % 6) + 1) + '.jpg';

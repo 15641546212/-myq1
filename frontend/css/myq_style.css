@@ -914,3 +914,85 @@ body.myq_earn_body #myq_header_wrap { display: none; }
   box-shadow: 0 6px 16px rgba(255,106,0,0.35); cursor: pointer;
 }
 .myq_earn_treasure span { font-size: 20px; }
+
+/* ============================================================
+   我的页（profile.html）—— 米黄用户卡 + 功能入口 + 歌单（参考酷我 App 我的页）
+   ============================================================ */
+body.myq_me_body { background: #f6f6f8; }
+body.myq_me_body #myq_header_wrap { display: none; }
+.myq_me_toolbar { padding: 12px 16px 10px; }
+.myq_me_toolbar .myq_earn_chip { background: #eef8ee; color: #3aa757; }
+.myq_me_toolbar .myq_earn_icons { color: #333; font-size: 16px; gap: 18px; }
+.myq_me_card {
+  position: relative; margin: 0 12px; padding: 16px 14px 14px; border-radius: 16px;
+  background: linear-gradient(165deg, #fff7e6 0%, #ffefce 100%);
+}
+.myq_me_user { display: flex; align-items: center; gap: 10px; }
+.myq_me_avatar {
+  width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, #b8c6d9, #7f93ad);
+  color: #fff; font-size: 20px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.myq_me_uname {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  padding-right: 64px; font-size: 17px; font-weight: 800; color: #222;
+}
+.myq_me_badge { font-size: 10px; padding: 1px 6px; border-radius: 9px; font-weight: 600; }
+.myq_me_badge.myq_gold { background: linear-gradient(135deg, #ffe29a, #f0b429); color: #5a3a00; }
+.myq_me_badge.myq_blue { background: #4a9bf5; color: #fff; }
+.myq_me_coin {
+  position: absolute; top: 14px; right: 14px; text-align: center;
+  font-size: 10px; color: #9a8a6a; text-decoration: none;
+}
+.myq_me_coin b { font-size: 18px; color: #222; font-weight: 800; margin-right: 2px; }
+.myq_me_coin span { font-size: 13px; }
+.myq_me_coin i { display: block; font-style: normal; margin-top: 2px; }
+.myq_me_vip { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
+.myq_me_vip_t { font-size: 15px; font-weight: 800; color: #1a1a1a; }
+.myq_me_vip_s { font-size: 11px; color: #8a7a5a; margin-top: 4px; }
+.myq_me_vipbtn {
+  border: none; border-radius: 16px; background: #2b2b33; color: #fff;
+  font-size: 12px; font-weight: 700; padding: 7px 16px; cursor: pointer;
+}
+.myq_me_banner {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 14px; padding: 10px 12px; border-radius: 10px;
+  background: rgba(255,255,255,0.8); font-size: 12px; color: #6a5636; text-decoration: none;
+}
+.myq_me_icons { display: grid; grid-template-columns: repeat(5, 1fr); padding: 18px 6px 8px; }
+.myq_me_icon {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-size: 12px; color: #333; cursor: pointer;
+}
+.myq_me_icon i { font-size: 22px; font-style: normal; filter: grayscale(1) brightness(0.45); }
+.myq_me_icon em {
+  position: absolute; top: -3px; left: 56%; background: #ff6a00; color: #fff;
+  font-size: 9px; font-style: normal; padding: 0 4px; border-radius: 7px;
+}
+.myq_me_tabs {
+  display: flex; align-items: center; gap: 20px;
+  padding: 14px 16px 8px; border-bottom: 1px solid #eee;
+}
+.myq_me_tabs a { font-size: 15px; color: #999; font-weight: 500; }
+.myq_me_tabs a.myq_active { color: #111; font-weight: 800; }
+.myq_me_tools { margin-left: auto; display: flex; gap: 16px; font-size: 15px; color: #666; }
+.myq_me_box { padding: 4px 16px; }
+.myq_me_row {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 14px; font-weight: 600; color: #222; padding: 10px 0; cursor: pointer;
+}
+.myq_me_plus {
+  width: 52px; height: 52px; border-radius: 10px; border: 1px dashed #d8d8d8;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: #bbb; background: #fafafa;
+}
+.myq_me_archive {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px; font-size: 16px; font-weight: 800; color: #111;
+}
+.myq_me_archive span { font-size: 12px; color: #999; font-weight: 400; }
+.myq_me_logout { text-align: center; padding: 18px 0 8px; }
+.myq_me_logout button { border: none; background: none; color: #999; font-size: 12px; cursor: pointer; }
+.myq_me_logout a { margin-left: 14px; font-size: 12px; color: var(--myq-primary); text-decoration: none; }
