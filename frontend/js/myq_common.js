@@ -64,8 +64,8 @@ function myq_render_header(myq_active) {
   var myq_wrap = document.getElementById('myq_header_wrap');
   if (!myq_wrap) return;
   var myq_user = JSON.parse(localStorage.getItem('myq_user') || 'null');
-  // 顶部分类 tab（参考图：热门/发现/推荐/听书/儿童/演出票/歌）
-  var myq_tabs = ['热门', '发现', '推荐', '听书', '儿童', '演出票', '歌'];
+  // 顶部频道 tab（按用户要求只保留「推荐」）
+  var myq_tabs = ['推荐'];
   var myq_tab_html = myq_tabs.map(function (t) {
     var cur = (myq_active === 'index' && t === '推荐');
     return '<a href="index.html" class="' + (cur ? 'myq_active' : '') + '">' + t + '</a>';
