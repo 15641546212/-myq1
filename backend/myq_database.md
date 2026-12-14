@@ -318,3 +318,6 @@ UPDATE myq_song SET myq_cover = 'cover_10.jpg' WHERE myq_id = 10;
 -- 2026-12-14 13:37:03 前后端联通演示：后台新增歌曲后前端立即可见（接口 POST /api/admin/songs 写入，演示后已删除）
 -- INSERT INTO myq_song (myq_title,myq_artist,myq_album,myq_category_id,myq_cover,myq_duration,myq_plays) VALUES ('老师演示歌曲','马宇乾','演示专辑',1,'cover_1.jpg','03:30',1);
 -- DELETE FROM myq_song WHERE myq_title='老师演示歌曲';
+
+-- 2026-12-14 14:06:13 学生个人账号密码重置为演示密码（哈希+salt 由 myq_utils 生成，此处不记录明文哈希）
+-- UPDATE myq_user SET myq_password_hash='<hash>', myq_salt='<salt>' WHERE myq_username='qw12333333';
