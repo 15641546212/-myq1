@@ -314,3 +314,7 @@ UPDATE myq_song SET myq_cover = 'cover_8.jpg' WHERE myq_id = 8;
 UPDATE myq_song SET myq_cover = 'cover_9.jpg' WHERE myq_id = 9;
 UPDATE myq_song SET myq_cover = 'cover_10.jpg' WHERE myq_id = 10;
 ```
+
+-- 2026-12-14 13:37:03 前后端联通演示：后台新增歌曲后前端立即可见（接口 POST /api/admin/songs 写入，演示后已删除）
+-- INSERT INTO myq_song (myq_title,myq_artist,myq_album,myq_category_id,myq_cover,myq_duration,myq_plays) VALUES ('老师演示歌曲','马宇乾','演示专辑',1,'cover_1.jpg','03:30',1);
+-- DELETE FROM myq_song WHERE myq_title='老师演示歌曲';

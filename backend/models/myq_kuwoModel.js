@@ -52,7 +52,7 @@ const myq_model = {
     let myq_where = ''; const myq_args = [];
     if (myq_categoryId) { myq_where = ' WHERE s.myq_category_id=?'; myq_args.push(myq_categoryId); }
     myq_args.push(myq_limit, myq_offset);
-    const [myq_rows] = await myq_pool.query(`SELECT ${myq_SONG_FIELDS} ${myq_SONG_FROM}${myq_where} ORDER BY s.myq_id LIMIT ? OFFSET ?`, myq_args);
+    const [myq_rows] = await myq_pool.query(`SELECT ${myq_SONG_FIELDS} ${myq_SONG_FROM}${myq_where} ORDER BY s.myq_id DESC LIMIT ? OFFSET ?`, myq_args);
     return myq_rows;
   },
   async songById(myq_id) {
@@ -68,7 +68,7 @@ const myq_model = {
     return n;
   },
   async searchSongs(myq_kw, myq_offset, myq_limit) {
-    const [myq_rows] = await myq_pool.query(`SELECT ${myq_SONG_FIELDS} ${myq_SONG_FROM} WHERE s.myq_title LIKE ? OR s.myq_artist LIKE ? OR s.myq_album LIKE ? ORDER BY s.myq_id LIMIT ? OFFSET ?`, [`%${myq_kw}%`, `%${myq_kw}%`, `%${myq_kw}%`, myq_limit, myq_offset]);
+    const [myq_rows] = await myq_pool.query(`SELECT ${myq_SONG_FIELDS} ${myq_SONG_FROM} WHERE s.myq_title LIKE ? OR s.myq_artist LIKE ? OR s.myq_album LIKE ? ORDER BY s.myq_id DESC LIMIT ? OFFSET ?`, [`%${myq_kw}%`, `%${myq_kw}%`, `%${myq_kw}%`, myq_limit, myq_offset]);
     return myq_rows;
   },
   async countAdminSongs(myq_kw) {
@@ -76,7 +76,7 @@ const myq_model = {
     return n;
   },
   async adminSongList(myq_kw, myq_offset, myq_limit) {
-    const [myq_rows] = await myq_pool.query(`SELECT ${myq_SONG_FIELDS} ${myq_SONG_FROM} WHERE s.myq_title LIKE ? OR s.myq_artist LIKE ? ORDER BY s.myq_id LIMIT ? OFFSET ?`, [`%${myq_kw}%`, `%${myq_kw}%`, myq_limit, myq_offset]);
+    const [myq_rows] = await myq_pool.query(`SELECT ${myq_SONG_FIELDS} ${myq_SONG_FROM} WHERE s.myq_title LIKE ? OR s.myq_artist LIKE ? ORDER BY s.myq_id DESC LIMIT ? OFFSET ?`, [`%${myq_kw}%`, `%${myq_kw}%`, myq_limit, myq_offset]);
     return myq_rows;
   },
   async createSong(myq_d) {
@@ -98,7 +98,7 @@ const myq_model = {
     return myq_r.affectedRows;
   },
   async allSongs() {
-    const [myq_rows] = await myq_pool.query(`SELECT ${myq_SONG_FIELDS} ${myq_SONG_FROM} ORDER BY s.myq_id`);
+    const [myq_rows] = await myq_pool.query(`SELECT ${myq_SONG_FIELDS} ${myq_SONG_FROM} ORDER BY s.myq_id DESC`);
     return myq_rows;
   },
 
