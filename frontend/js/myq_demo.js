@@ -38,10 +38,22 @@
   function myq_load_db() {
     if (myq_DB) return Promise.resolve(myq_DB);
     if (myq_loading) return myq_loading;
-    var cached = localStorage.getItem(myq_DB_KEY);
-    if (cached) { try { myq_DB = JSON.parse(cached); return Promise.resolve(myq_DB); } catch (e) { } }
-    myq_loading = fetch(myq_SEED_URL).then(function (r) { return r.json(); }).then(function (d) {
-      myq_DB = d; myq_save(); myq_loading = null; return myq_DB;
+    var cached_str = localStorage.getItem(myq_DB_KEY);
+    var cached = null;
+    try { cached = cached_str ? JSON.parse(cached_str) : null; } catch (e) { }
+    // 每次加载都拉取种子文件比对版本：后台新增歌曲同步到线上后，旧缓存会自动刷新
+    myq_loading = fetch(myq_SEED_URL, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (seed) {
+      if (cached && cached.version && seed.version && cached.version === seed.version) {
+        myq_DB = cached;
+      } else {
+        myq_DB = seed;
+      }
+      myq_save(); myq_loading = null; return myq_DB;
+    }).catch(function () {
+      myq_loading = null;
+      if (cached) { myq_DB = cached; return myq_DB; }
+      myq_DB = { version: '0', categories: [], songs: [], users: [] };
+      return myq_DB;
     });
     return myq_loading;
   }
